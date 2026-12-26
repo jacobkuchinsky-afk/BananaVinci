@@ -6,3 +6,7 @@ https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource
 
 If you publish a fork of BananaVinci or something built from its code, the Apache License 2.0 (section 4) requires you
 to include these credits.
+
+The demo project in examples/demo includes the Anton font, Copyright 2020 The Anton Project Authors
+(https://github.com/googlefonts/AntonFont), under the SIL Open Font License 1.1. The license is in
+examples/demo/media/Anton-OFL.txt.

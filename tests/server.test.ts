@@ -83,11 +83,18 @@ describe('export', () => {
   it('turns frames and sounds into an MP4 of the right length', async () => {
     const dir = projectDir('my-video');
     await ffmpeg(['-f', 'lavfi', '-i', 'sine=d=1', path.join(dir, 'media', 'tone.wav')]);
+    await ffmpeg(['-f', 'lavfi', '-i', 'testsrc=s=64x36:r=10:d=1', '-pix_fmt', 'yuv420p', path.join(dir, 'media', 'silent.mp4')]);
+    // (the silent video's entry leaves out `hasAudio`, as one written by hand can)
     const r = parseProject(`
 project: { name: t, width: 64, height: 36, fps: 10 }
 library:
   - { id: tone, file: media/tone.wav, kind: audio, duration: 1 }
+  - { id: silent, file: media/silent.mp4, kind: video, duration: 1 }
 tracks:
+  - id: v1
+    kind: video
+    objects:
+      - { type: video, source: silent, start: 0, duration: 1 }
   - id: a1
     kind: audio
     objects:

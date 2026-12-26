@@ -1,40 +1,41 @@
-# BananaVinci
+<p align="center"><img src="docs/images/logo.svg" width="84" alt=""></p>
 
-A video editor that runs in your browser and saves every project as one readable text file. Edit on the timeline, edit
-the file in a text editor, or let an AI agent edit it. The open editor reloads the file as soon as it changes.
+<h1 align="center">BananaVinci</h1>
 
-![The editor: media pool, viewer, inspector and timeline](docs/screenshot.png)
+<p align="center"><b>A video editor where every project is one text file you can read.</b></p>
 
-A project looks like this:
+<p align="center">
+  <a href="https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource/actions/workflows/ci.yml"><img src="https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License: Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-lightgrey" alt="Runs on Windows, macOS and Linux">
+</p>
 
-```yaml
-tracks:
-  - id: V1
-    kind: video
-    objects:
-      - { type: video, source: beach, start: 0, duration: 5 }
-  - id: V2
-    kind: video
-    objects:
-      - type: text
-        text: HELLO
-        start: 1
-        duration: 3
-        transform:
-          scale: { keyframes: [ { t: 0, v: 0 }, { t: 0.4, v: 1, ease: back } ] }
-```
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#what-you-can-do-with-it">Features</a> ·
+  <a href="docs/BANANA_FORMAT.md">File format</a> ·
+  <a href="#use-it-with-an-ai-agent">AI agents</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+![A project file next to the editor. Each time the file is saved, the title in the video changes.](docs/images/live-edit.gif)
+
+<p align="center"><i>Left: the project file. Right: the editor, which reloads the file each time it is saved.</i></p>
+
+BananaVinci runs on your own computer and opens in your browser. You can edit on the timeline, in a text editor, or by
+asking an AI agent. All three change the same file, so you can switch between them at any point.
+
+Because a project is plain text, you can compare two versions in git, search it, or write it with a script.
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 22.12 or newer (20.19 also works) and ffmpeg 5.1 or newer.
+You need [Node.js](https://nodejs.org) 22.12 or newer (20.19 also works), ffmpeg 5.1 or newer, and Chrome or Edge.
 
-| | Install ffmpeg with |
+| System | Install ffmpeg with |
 |---|---|
 | Windows | `winget install Gyan.FFmpeg`, then open a new terminal |
 | macOS | `brew install ffmpeg` |
 | Debian, Ubuntu | `sudo apt install ffmpeg` |
-
-Then run:
 
 ```bash
 git clone https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource.git
@@ -43,52 +44,108 @@ npm install
 npm start
 ```
 
-Open http://localhost:5173 in Chrome or Edge. The first start copies a demo project into `projects/` and opens it.
-If something is missing, `npm run doctor` says what and how to install it.
+Open http://localhost:5173. The first start opens the demo project from the pictures on this page.
 
-### Optional: speech tools and background removal
+If something doesn't work, run `npm run doctor`. It lists what is missing and how to install it.
 
-Transcripts, captions, the teleprompter that follows your voice, and background removal need Python 3.10 or newer:
+<details>
+<summary><b>Optional: transcripts, captions and background removal</b></summary>
+
+<br>
+
+These need Python 3.10 or newer. This command installs them into `.venv/` inside this folder:
 
 ```bash
 npm run setup:python
 ```
 
-It installs into `.venv/` in this folder. Everything runs on your computer. Each tool downloads its model the first time
-you use it.
+They run on your computer, and nothing is uploaded. Each one downloads its model the first time you use it.
 
-## What it does
+</details>
 
-- **Timeline:** video and audio tracks, trim, blade, slip, ripple delete, snapping, markers, groups, undo.
-- **Animation:** keyframes with springs, bounces and custom curves. Or press **Rec** and drag an object while the video
-  plays, and it repeats your movement.
-- **Text, shapes, images, video, audio and your own fonts**, with crops, fades and effects.
-- **Voice-over:** record while the video plays. Takes are cleaned up automatically, and the untouched recording is kept.
-- **Transcripts:** the time of every spoken word, and captions made from them.
-- **Script and teleprompter:** write the script as a small text file and read it off the screen. It follows your voice.
-- **Asset library:** images, sounds and clips that every project can use.
-- **Asset requests:** an agent asks for a picture, you drop it in the box, and the agent carries on.
-- **YouTube Shorts:** vertical projects, big captions, and an overlay that shows where YouTube's buttons cover the video.
-- **Export** to H.264 MP4, drawn by the same code as the preview.
+## What you can do with it
+
+![The editor with the demo project open: media on the left, the picture in the middle, the settings of the selected title on the right, and the timeline below](docs/images/editor.webp)
+
+Cut, trim and layer video, images, text, shapes and sound on a timeline with snapping, markers, groups and undo. Export
+an MP4 that is drawn by the same code as the preview.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p><img src="docs/images/animation.webp" alt="The animation curve of a title that overshoots and settles"></p>
+      <p><b>Animate anything.</b> Set keyframes with springs, bounces and your own curves. You can also press <b>Rec</b> and
+      drag an object while the video plays, and it repeats your movement.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><img src="docs/images/captions.webp" alt="Captions on the timeline, each one above the words it shows"></p>
+      <p><b>Edit by what was said.</b> A transcript gives the time of every spoken word. One click turns it into captions
+      that line up with the voice.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p><img src="docs/images/teleprompter.webp" alt="A teleprompter with the next word underlined"></p>
+      <p><b>Record your voice.</b> The teleprompter follows you as you speak. Each take is cleaned up, and the original
+      recording is kept.</p>
+    </td>
+    <td width="50%" valign="top">
+      <p><img src="docs/images/shorts.webp" alt="A vertical video with the areas that YouTube covers marked in red"></p>
+      <p><b>Make YouTube Shorts.</b> Vertical projects show where YouTube's buttons and title will cover your picture.</p>
+    </td>
+  </tr>
+</table>
+
+There is also an asset library that all your projects share, and effects, fades and support for your own fonts.
+
+## The project file
+
+This is the title from the demo. Times are in seconds, and positions are in pixels from the center of the picture.
+
+```yaml
+- id: hello
+  type: text
+  text: HELLO WORLD
+  start: 0.67
+  duration: 3.33
+  size: 340
+  color: "#7E2C22"
+  transform:
+    y:
+      keyframes:
+        - { t: 0, v: 560 }                # starts below, behind the dunes
+        - { t: 0.8, v: 150, ease: back }  # rises, goes a little too far, and settles
+```
+
+You only write what differs from the defaults. If you make a mistake, the editor keeps showing the last version that
+worked and names the line to fix.
+
+[`docs/BANANA_FORMAT.md`](docs/BANANA_FORMAT.md) explains every property.
+[`examples/demo/demo.banana`](examples/demo/demo.banana) is the whole demo.
 
 ## Use it with an AI agent
 
-Open this folder in Claude Code, Codex, Cursor or a similar tool and ask for an edit. [`AGENTS.md`](AGENTS.md) tells the
-agent how to work here, and [`docs/BANANA_FORMAT.md`](docs/BANANA_FORMAT.md) lists every property of the file.
+Open this folder in Claude Code, Codex, Cursor or a similar tool, keep the editor open next to it, and ask for an edit:
+
+> In the demo, change the title to HELLO MARS and make it bounce when it lands.
+
+The agent edits the file, and you see the result right away. [`AGENTS.md`](AGENTS.md) tells the agent how to work here.
+`npm run check` tells it about its own mistakes. When it needs a picture or a sound that you don't have yet, it can ask
+for it, and a box appears in the editor where you drop the file.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `npm start` | Start the editor |
-| `npm run doctor` | Check that Node.js, ffmpeg and the optional tools are installed |
+| `npm run doctor` | Check that everything is installed |
 | `npm run check -- <file.banana>` | Check a project file and print each problem with its line number |
-| `npm run normalize -- <file.banana>` | Rewrite a project file with every property written out |
-| `npm run transcribe -- <project>` | Find the time of every spoken word (`--captions` also adds captions) |
-| `npm run export -- <project>` | Export without opening the editor (needs Chrome or Edge, and `npm start` running) |
-| `npm run voice -- <in> <out.wav>` | Clean up a voice recording made elsewhere |
+| `npm run export -- <project>` | Export without opening the editor. `npm start` has to be running |
+| `npm run transcribe -- <project>` | Find the time of every spoken word. `--captions` also adds captions |
+| `npm run voice -- <in> <out.wav>` | Clean up a voice recording that you made elsewhere |
 | `npm run master -- <video.mp4>` | Set a finished video to YouTube's loudness |
 | `npm run asset -- help` | Search, add and request shared assets |
+| `npm run normalize -- <file.banana>` | Rewrite a project file with every property written out |
 
 ## Settings
 
@@ -101,14 +158,18 @@ Copy `.env.example` to `.env` to change these:
 | `BANANA_HOST` | `localhost` | `0.0.0.0` opens the editor to your whole network |
 | `BANANA_PYTHON` | `.venv` | The Python that has the optional tools |
 
-Anyone who can open the editor can read and change your projects, and there is no password. Only use
-`BANANA_HOST=0.0.0.0` on a network you trust.
+> [!WARNING]
+> The editor has no password. Anyone who can open it can read and change your projects, so use `BANANA_HOST=0.0.0.0` only
+> on a network you trust.
 
-## Contribute
+## Contributing
 
-Start with [`CONTRIBUTING.md`](CONTRIBUTING.md). [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) shows where everything is.
+Bug reports, ideas and pull requests are welcome. [`CONTRIBUTING.md`](CONTRIBUTING.md) gets you from a clone to a tested
+change, and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) shows where everything is.
 
 ## License
 
-[Apache License 2.0](LICENSE). You can use, change and sell it. If you publish a fork or a product built on it, keep the
-[`NOTICE`](NOTICE) file, which credits this project. Videos you make with BananaVinci are yours and need no credit.
+[Apache License 2.0](LICENSE). You can use, change and sell BananaVinci. If you publish a fork or something built from its
+code, keep the [`NOTICE`](NOTICE) file, which credits this project.
+
+The videos you make are yours and need no credit.

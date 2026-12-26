@@ -9,6 +9,7 @@ import type { LibraryItem, Project } from '../src/format/schema';
 import { buildCaptions, timelineTranscript, toSrt, type SourceTranscript } from '../src/format/transcript';
 import type { SttProgress } from '../src/shared/protocol';
 import { ffmpeg } from './ffmpeg';
+import { withKnownAudio } from './media';
 import { projectDir, projectFile, slugify } from './projects';
 import { PYTHON_SETUP_HINT, pythonPackage, runPython } from './python';
 
@@ -96,9 +97,9 @@ export async function transcribeProject(
   if (!file) throw new Error(`no project "${name}"`);
   const parsed = parseProject(fs.readFileSync(file, 'utf8'));
   if (!parsed.ok) throw new Error(`${file} has errors: ${parsed.errors[0].message}`);
-  const project = parsed.project;
-  const model = opts.model || defaultModel();
   const dir = projectDir(name);
+  const project = await withKnownAudio(parsed.project, dir);
+  const model = opts.model || defaultModel();
   fs.mkdirSync(transcriptsDir(name), { recursive: true });
 
   const todo = speechItems(project).filter((item) => (!opts.ids || opts.ids.includes(item.id)) && (opts.force || !isFresh(name, item, readJson(sourcePath(name, item.id)))));

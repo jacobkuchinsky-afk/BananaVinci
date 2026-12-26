@@ -3,14 +3,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   test:
-    # Actions are free for public repositories only. macOS and Windows use up private minutes quickly.
-    if: ${{ !github.event.repository.private }}
+    # A private copy has limited minutes, and macOS uses them up ten times as fast. There, it only runs when you start it.
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     strategy:
       fail-fast: false
       matrix:

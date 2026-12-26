@@ -3,6 +3,18 @@
   "version": "0.1.0",
   "description": "A video editor for people and AI agents: every project is one readable text file.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource.git"
+  },
+  "keywords": [
+    "video-editor",
+    "timeline",
+    "yaml",
+    "ai-agents",
+    "ffmpeg",
+    "captions"
+  ],
   "private": true,
   "type": "module",
   "engines": {

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { assetName } from '../src/format/assets';
 import { CONVERTED, FONT, NATIVE } from '../src/format/mediaTypes';
-import type { LibraryItem } from '../src/format/schema';
+import type { LibraryItem, Project } from '../src/format/schema';
 import type { ImportedMedia } from '../src/shared/protocol';
 import { ffmpeg, probe, type Probe } from './ffmpeg';
 import { cleanVoice } from './loudness';
@@ -107,6 +107,13 @@ export async function describeMedia(projectDir: string, importedName: string): P
   if (item.kind !== 'image' && info.duration) item.duration = info.duration;
   if (item.kind === 'video') item.hasAudio = !!info.hasAudio;
   return item;
+}
+
+/** The project with `hasAudio` filled in for every video. An entry written by hand can leave it out, so look in the file. */
+export async function withKnownAudio(project: Project, projectDir: string): Promise<Project> {
+  const known = async (item: LibraryItem) =>
+    item.kind === 'video' && item.hasAudio === undefined ? { ...item, hasAudio: !!(await probe(path.join(projectDir, item.file))).hasAudio } : item;
+  return { ...project, library: await Promise.all(project.library.map(known)) };
 }
 
 /**

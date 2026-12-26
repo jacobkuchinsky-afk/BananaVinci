@@ -1,211 +1,82 @@
-# BananaVinci project file (.banana). Safe to edit by hand or by AI.
-# The editor reloads automatically when this file is saved.
-
-# Units:  times are SECONDS  ·  x / y are PIXELS from the canvas CENTER (+y = down)
-#         rotation is DEGREES  ·  opacity is 0..1  ·  volume is 0..2 (1 = original)
-# Layers: video tracks are listed bottom-to-top (later tracks draw on top).
-# Missing properties fall back to defaults; missing object ids are generated on load.
-# Full reference: docs/BANANA_FORMAT.md
+# This file is the whole video. Change something, save, and watch the open editor update.
+#
+# Times are seconds. x and y are pixels from the center of the picture, and +y is down.
+# Tracks are listed bottom to top: a later track draws over an earlier one.
+# Every property is explained in docs/BANANA_FORMAT.md
 
 format: 1
 
-# Canvas / output settings
 project:
-  name: BananaVinci Demo
+  name: Hello world
   width: 1920
   height: 1080
   fps: 30
-  background: "#000000"
 
-# Media files you can place on the timeline (paths are relative to this file)
 library:
-  - id: backdrop
-    file: media/backdrop.png
-    kind: image
-    width: 1080
-    height: 1080
-  - id: test-pattern
-    file: media/test_pattern.mp4
-    kind: video
-    width: 1280
-    height: 720
-    duration: 8
-    hasAudio: true
-  - id: music
-    file: media/music.mp3
-    kind: audio
-    duration: 12
+  - { id: dunes, file: media/dunes.mp4, kind: video, width: 1920, height: 1080, duration: 5 }
+  - { id: coast, file: media/coast.mp4, kind: video, width: 1920, height: 1080, duration: 5 }
+  - { id: pines, file: media/pines.mp4, kind: video, width: 1920, height: 1080, duration: 5 }
+  - { id: dunes-front, file: media/dunes-front.png, kind: image, width: 2240, height: 1080 }
+  - { id: music, file: media/music.mp3, kind: audio, duration: 12 }
+  - { id: anton, file: media/Anton-Regular.ttf, kind: font }
 
-# Named points in time
 markers:
-  - { time: 4, name: drop, color: yellow }
+  - { time: 4, name: coast, color: blue }
+  - { time: 8, name: pines, color: green }
 
-# Timeline. Each object: start = timeline position (s), duration = length on the timeline (s)
 tracks:
   - id: V1
     kind: video
-    name: Background
-    hidden: false
-    locked: false
+    name: Shots
     objects:
-      - id: backdrop-1
-        type: image
-        source: backdrop
-        start: 0
-        duration: 4
-        enabled: true
-        note: ""
-        fit: cover
-        transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, flipX: false, flipY: false }
-        fadeIn: 0.5
-        fadeOut: 0
-        effects: []
-        crop: { left: 0, right: 0, top: 0, bottom: 0 }
-      - id: test-pattern-1
-        type: video
-        source: test-pattern
-        start: 4
-        duration: 3.2
-        enabled: true
-        note: ""
-        in: 1
-        speed: 1
-        volume: 0.3
-        muted: false
-        fit: contain
-        transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, flipX: false, flipY: false }
-        fadeIn: 0
-        fadeOut: 0
-        effects: []
-        crop: { left: 0, right: 0, top: 0, bottom: 0 }
-      - id: test-pattern-2
-        type: video
-        source: test-pattern
-        start: 7.2
-        duration: 2.8
-        enabled: true
-        note: ""
-        in: 4.2
-        speed: 1
-        volume: 0.3
-        muted: false
-        fit: contain
-        transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, flipX: false, flipY: false }
-        fadeIn: 0
-        fadeOut: 0.5
-        effects: []
-        crop: { left: 0, right: 0, top: 0, bottom: 0 }
+      - { id: dunes-1, type: video, source: dunes, start: 0, duration: 4, fadeIn: 0.4 }
+      - { id: coast-1, type: video, source: coast, start: 4, duration: 4 }
+      - { id: pines-1, type: video, source: pines, start: 8, duration: 4, fadeOut: 0.6 }
+
   - id: V2
     kind: video
-    name: Titles
-    hidden: false
-    locked: false
+    name: Words
     objects:
-      - id: title-1
+      - id: hello
         type: text
-        start: 0.5
-        duration: 3.5
-        enabled: true
-        note: Main title. Change the text here and the editor updates live.
-        text: BANANA TIME
-        font: Inter, Segoe UI, Arial, sans-serif
-        size: 160
-        color: "#FACC15"
-        bold: true
-        italic: false
-        align: center
-        lineHeight: 1.2
-        letterSpacing: 0
-        outline: { color: "#000000", width: 8 }
-        background: { color: "#00000000", padding: 16, radius: 8 }
-        shadow: { color: "#000000aa", blur: 0, x: 0, y: 0 }
-        transform: { x: 0, y: -60, scale: 1, rotation: 0, opacity: 1, flipX: false, flipY: false }
-        fadeIn: 0.4
-        fadeOut: 0.4
-        effects: []
-      - id: lower-third-1
-        type: shape
-        start: 5
-        duration: 4
-        enabled: true
-        note: ""
-        shape: rect
-        width: 760
-        height: 110
-        fill: "#141416dd"
-        stroke: "#ffffff"
-        strokeWidth: 0
-        cornerRadius: 12
-        transform: { x: -500, y: 380, scale: 1, rotation: 0, opacity: 1, flipX: false, flipY: false }
+        text: HELLO WORLD
+        note: Rises from behind the dunes
+        start: 0.67
+        duration: 3.33
+        font: anton, sans-serif
+        size: 340
+        bold: false
+        color: "#7E2C22"
+        transform:
+          y:
+            keyframes:
+              - { t: 0, v: 560 }
+              - { t: 0.8, v: 150, ease: back }
+
+      - id: this-whole
+        type: text
+        text: "THIS WHOLE\nVIDEO IS"
+        start: 4.2
+        duration: 3.8
+        font: anton, sans-serif
+        size: 210
+        bold: false
+        align: left
+        lineHeight: 1.15
+        color: "#F4F1DE"
+        transform: { x: { keyframes: [ { t: 0, v: 520 }, { t: 0.6, v: 400, ease: easeOut } ] }, y: -170 }
         fadeIn: 0.3
-        fadeOut: 0.3
-        effects: []
+      - { id: one, type: text, text: ONE, start: 8, duration: 4, font: "anton, sans-serif", size: 330, bold: false, color: "#153F41", transform: { x: -593, y: { keyframes: [ { t: 0, v: -700 }, { t: 0.45, v: -270, ease: back } ] } }, fadeOut: 0.6 }
+
   - id: V3
     kind: video
-    name: Lower thirds
-    hidden: false
-    locked: false
+    name: Front
     objects:
-      - id: subtitle-1
-        type: text
-        start: 1
-        duration: 3
-        enabled: true
-        note: ""
-        text: made with BananaVinci
-        font: Inter, Segoe UI, Arial, sans-serif
-        size: 56
-        color: "#FFFFFF"
-        bold: false
-        italic: false
-        align: center
-        lineHeight: 1.2
-        letterSpacing: 0
-        outline: { color: "#000000", width: 0 }
-        background: { color: "#000000aa", padding: 18, radius: 10 }
-        shadow: { color: "#000000aa", blur: 0, x: 0, y: 0 }
-        transform: { x: 0, y: 90, scale: 1, rotation: 0, opacity: 1, flipX: false, flipY: false }
-        fadeIn: 0.3
-        fadeOut: 0.3
-        effects: []
-      - id: lower-third-text-1
-        type: text
-        start: 5
-        duration: 4
-        enabled: true
-        note: ""
-        text: Test pattern
-        font: Inter, Segoe UI, Arial, sans-serif
-        size: 64
-        color: "#3B82F6"
-        bold: true
-        italic: false
-        align: center
-        lineHeight: 1.2
-        letterSpacing: 0
-        outline: { color: "#000000", width: 0 }
-        background: { color: "#00000000", padding: 16, radius: 8 }
-        shadow: { color: "#000000aa", blur: 0, x: 0, y: 0 }
-        transform: { x: -500, y: 380, scale: 1, rotation: 0, opacity: 1, flipX: false, flipY: false }
-        fadeIn: 0.3
-        fadeOut: 0.3
-        effects: []
+      - { id: front, type: image, source: dunes-front, start: 0, duration: 4, fit: none, fadeIn: 0.4, transform: { x: { keyframes: [ { t: 0, v: 120 }, { t: 4, v: -120 } ] } } }
+      - { id: text-file, type: text, text: TEXT FILE, start: 8.67, duration: 3.33, font: "anton, sans-serif", size: 330, bold: false, color: "#153F41", transform: { x: 270, y: { keyframes: [ { t: 0, v: -700 }, { t: 0.45, v: -270, ease: back } ] } }, fadeOut: 0.6 }
+
   - id: A1
     kind: audio
     name: Music
-    muted: false
-    solo: false
-    locked: false
     objects:
-      - id: music-1
-        type: audio
-        source: music
-        start: 0
-        duration: 10
-        enabled: true
-        note: ""
-        in: 0
-        speed: 1
-        volume: 0.6
-        fadeIn: 1
-        fadeOut: 2
+      - { id: music-1, type: audio, source: music, start: 0, duration: 12, volume: 0.8, fadeOut: 1 }

@@ -6,6 +6,7 @@ import path from 'node:path';
 import type { Project } from '../../src/format/schema';
 import type { ExportSettings, ServerMessage } from '../../src/shared/protocol';
 import { ffmpegVersion } from '../ffmpeg';
+import { withKnownAudio } from '../media';
 import { posix } from '../paths';
 import { projectDir, slugify } from '../projects';
 import { buildAudioGraph, seconds } from './audioGraph';
@@ -30,14 +31,14 @@ export class ExportJob {
     const file = path.join(dir, 'renders', `${slugify(s.fileName || project.project.name)}-${stamp}.mp4`);
     const graphFile = file.replace(/\.mp4$/, '.filtergraph.txt');
 
-    const proc = spawn('ffmpeg', await exportArgs(project, dir, s, graphFile, file));
+    const proc = spawn('ffmpeg', await exportArgs(await withKnownAudio(project, dir), dir, s, graphFile, file));
     const job = new ExportJob(proc, send);
     proc.on('error', (e) => send({ type: 'export-error', message: e.message }));
     proc.on('close', (code) => {
       fs.rmSync(graphFile, { force: true });
-      if (code === 0) send({ type: 'export-done', project: projectName, file: posix(path.relative(dir, file)) });
-      else if (code !== null) send({ type: 'export-error', message: job.stderr || `ffmpeg exited with ${code}` });
-      else fs.rmSync(file, { force: true }); // cancelled
+      if (code === 0) return send({ type: 'export-done', project: projectName, file: posix(path.relative(dir, file)) });
+      fs.rmSync(file, { force: true }); // cancelled or failed: what was written so far doesn't play
+      if (code !== null) send({ type: 'export-error', message: job.stderr || `ffmpeg exited with ${code}` });
     });
     return job;
   }
