@@ -1,0 +1,9 @@
+# The optional Python tools: speech-to-text and background removal.
+# Install them into .venv/ with:  npm run setup:python
+faster-whisper>=1.2,<2
+# faster-whisper 1.2.1 fails with av 19, which removed an option that it uses
+av<19
+rembg>=2.0.72,<3
+onnxruntime>=1.20
+pillow>=11
+numpy>=2

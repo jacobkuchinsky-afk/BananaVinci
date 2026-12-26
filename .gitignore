@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.tsbuildinfo
+
+# Python helpers
+.venv/
+__pycache__/
+
+# Your own work. Set BANANA_WORKSPACE to keep it somewhere else.
+/projects/
+/assets/

@@ -1,0 +1,52 @@
+{
+  "name": "bananavinci",
+  "version": "0.1.0",
+  "description": "A video editor for people and AI agents: every project is one readable text file.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "start": "tsx server/index.ts",
+    "dev": "tsx watch --clear-screen=false server/index.ts",
+    "doctor": "tsx cli/doctor.ts",
+    "setup:python": "tsx cli/setup-python.ts",
+    "check": "tsx cli/check.ts",
+    "normalize": "tsx cli/normalize.ts",
+    "asset": "tsx cli/asset.ts",
+    "transcribe": "tsx cli/transcribe.ts",
+    "voice": "tsx cli/voice.ts",
+    "master": "tsx cli/master.ts",
+    "export": "tsx cli/export.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "chokidar": "^3.6.0",
+    "express": "^4.22.3",
+    "immer": "^10.1.1",
+    "multer": "^2.5.0",
+    "playwright-core": "^1.60.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "ws": "^8.23.4",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/ws": "^8.18.2",
+    "vitest": "^4.1.12"
+  }
+}
