@@ -58,7 +58,7 @@ export interface EditorState {
   snapping: boolean;
   zoom: number; // timeline pixels per second
   autosave: boolean;
-  /** Vertical projects: shade where YouTube's Shorts UI covers the picture. */
+  /** Vertical projects: shade where a short form app covers the picture. */
   safeZones: boolean;
 
   diskErrors: FormatIssue[] | null; // the file on disk currently fails to parse

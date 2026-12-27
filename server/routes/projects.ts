@@ -2,7 +2,7 @@
 import express, { Router } from 'express';
 import path from 'node:path';
 import { SUPPORTED } from '../../src/format/mediaTypes';
-import { importKit } from '../assets/shortsKit';
+import { importKit } from '../assets/shortFormKit';
 import { exportProxies } from '../export/proxies';
 import { HttpError, handle, mediaUpload } from '../http';
 import { describeMedia, safeFileName, saveRecording } from '../media';
@@ -19,7 +19,7 @@ projectRoutes.post(
   '/',
   handle(async (req) => {
     const name = String(req.body?.name || 'Untitled');
-    // a new Short starts with everything in assets/shorts-kit/ in its library
+    // a new short form project starts with everything in assets/short-form-kit/ in its library
     return { name: req.body?.format === 'short' ? await createProject(name, 'short', (dir) => importKit(dir)) : await createProject(name) };
   }),
 );

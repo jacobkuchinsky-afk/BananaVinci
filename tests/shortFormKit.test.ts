@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { importKit } from '../server/assets/shortsKit';
+import { importKit } from '../server/assets/shortFormKit';
 
-describe('shorts kit', () => {
+describe('short form kit', () => {
   let tmp: string;
   beforeEach(() => (tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bv-kit-'))));
   afterEach(() => fs.rmSync(tmp, { recursive: true, force: true }));

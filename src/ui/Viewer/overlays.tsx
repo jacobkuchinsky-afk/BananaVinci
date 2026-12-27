@@ -1,4 +1,4 @@
-// What is drawn over the picture: the selection box with its handles, recorded motion paths, and the Shorts safe area.
+// What is drawn over the picture: the selection box with its handles, recorded motion paths, and the parts that apps cover.
 // None of it is ever part of an export. `scale` is screen pixels per project pixel.
 import { useEffect, useState, type PointerEvent as Press } from 'react';
 import { boxCenter, effectiveTransform, objectBox } from '../../engine/compositor';
@@ -6,7 +6,7 @@ import { onMediaUpdate } from '../../engine/mediaCache';
 import { previewSources } from '../../engine/playback';
 import { liveTrail } from '../../engine/recorder';
 import { isVisual } from '../../format/schema';
-import { isVertical, zonesFor } from '../../format/shorts';
+import { isVertical, zonesFor } from '../../format/shortForm';
 import { findObject } from '../../format/timeline';
 import { isActiveAt } from '../../format/values';
 import { saveSetting } from '../../state/storage';
@@ -101,7 +101,7 @@ export function MotionPathOverlay({ scale, w, h }: { scale: number; w: number; h
   );
 }
 
-/** Shades the parts of the frame that YouTube's Shorts player covers. Vertical projects only (src/format/shorts.ts). */
+/** Shades the parts of the frame that a short form app covers. Vertical projects only (src/format/shortForm.ts). */
 export function SafeZones({ scale }: { scale: number }) {
   const project = useEditor((s) => s.project);
   const on = useEditor((s) => s.safeZones);
@@ -126,8 +126,8 @@ export function SafeZoneToggle() {
     saveSetting('safeZones', !on);
   };
   return (
-    <button className={`zone-btn ${on ? 'on' : ''}`} onClick={toggle} title="Shade the parts of the frame that YouTube's Shorts buttons, title and top bar cover">
-      Shorts UI
+    <button className={`zone-btn ${on ? 'on' : ''}`} onClick={toggle} title="Shade the parts of the frame that a short form app's buttons, title and top bar cover">
+      Short form UI
     </button>
   );
 }

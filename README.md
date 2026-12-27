@@ -90,8 +90,8 @@ an MP4 that is drawn by the same code as the preview.
       recording is kept.</p>
     </td>
     <td width="50%" valign="top">
-      <p><img src="docs/images/shorts.webp" alt="A vertical video with the areas that YouTube covers marked in red"></p>
-      <p><b>Make YouTube Shorts.</b> Vertical projects show where YouTube's buttons and title will cover your picture.</p>
+      <p><img src="docs/images/short-form.webp" alt="A vertical video with the areas that an app covers marked in red"></p>
+      <p><b>Make short form content.</b> Vertical projects show where an app's buttons and title will cover your picture.</p>
     </td>
   </tr>
 </table>

@@ -8,7 +8,7 @@ import { closeDialog, Modal } from './Modal';
 
 const FORMATS: { value: ProjectFormat; label: string; size: string }[] = [
   { value: 'long', label: 'Video', size: '1920×1080 · 16:9' },
-  { value: 'short', label: 'Short', size: '1080×1920 · 9:16 · up to 3 min' },
+  { value: 'short', label: 'Short form', size: '1080×1920 · 9:16' },
 ];
 
 /** Asks for a name, for a new project or for a copy of the open one. */

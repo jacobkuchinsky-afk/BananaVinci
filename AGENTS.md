@@ -5,7 +5,7 @@ file. If the person has the editor open, it reloads the file when you save it.
 
 - [`docs/BANANA_FORMAT.md`](docs/BANANA_FORMAT.md): every property, with defaults, units and recipes. Read it before your
   first edit.
-- [`docs/SHORTS.md`](docs/SHORTS.md): read it before you make a vertical video.
+- [`docs/SHORT_FORM.md`](docs/SHORT_FORM.md): read it before you make a vertical video.
 - [`docs/SCRIPTS.md`](docs/SCRIPTS.md): the script file and the teleprompter.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): read them before you change the
   editor's own code.

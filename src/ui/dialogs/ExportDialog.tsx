@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { cancelExport, runExport } from '../../engine/export/exporter';
 import type { Project } from '../../format/schema';
-import { SHORTS, isNineBySixteen, isVertical } from '../../format/shorts';
+import { SHORT_FORM, isNineBySixteen, isVertical } from '../../format/shortForm';
 import { projectDuration } from '../../format/timeline';
 import { fileUrl } from '../../state/mediaUrls';
 import { editor, useEditor, type ExportProgress } from '../../state/store';
@@ -99,8 +99,8 @@ export function ExportDialog() {
       </div>
       {isVertical(project) && (
         <div className="form-row">
-          <label>Short</label>
-          <ShortCheck project={project} seconds={end - start} />
+          <label>Short form</label>
+          <ShortFormCheck project={project} seconds={end - start} />
         </div>
       )}
       <div className="form-row">
@@ -143,19 +143,19 @@ export function ExportDialog() {
   );
 }
 
-/** Whether YouTube will treat the video as a Short. */
-function ShortCheck({ project, seconds }: { project: Project; seconds: number }) {
+/** Whether the video has the shape and length that short form apps accept. */
+function ShortFormCheck({ project, seconds }: { project: Project; seconds: number }) {
   const length = `${seconds.toFixed(1)} s`;
-  if (seconds > SHORTS.maxDuration)
+  if (seconds > SHORT_FORM.maxDuration)
     return (
       <span className="hint error">
-        {length} is over YouTube's {SHORTS.maxDuration} s limit for Shorts, so it would upload as a normal video. Set In / Out to export a part.
+        {length} is over {SHORT_FORM.maxDuration} s, which is too long for some short form apps. Set In / Out to export a part.
       </span>
     );
-  if (!isNineBySixteen(project)) return <span className="hint error">The canvas isn't 9:16, so YouTube won't show it full screen.</span>;
+  if (!isNineBySixteen(project)) return <span className="hint error">The canvas isn't 9:16, so it won't fill a phone's screen.</span>;
   return (
     <span className="hint">
-      9:16, {length} of {SHORTS.maxDuration} s: uploads as a Short.
+      9:16, {length} of {SHORT_FORM.maxDuration} s: ready for short form apps.
     </span>
   );
 }

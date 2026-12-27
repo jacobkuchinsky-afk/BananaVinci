@@ -118,13 +118,13 @@ export interface CaptionOptions {
 }
 
 export const DEFAULT_CAPTION_OPTIONS: CaptionOptions = { maxChars: 42, maxGap: 0.6, minDuration: 0.8 };
-/** Vertical videos: 1-3 words at a time, read at a glance on a phone (docs/SHORTS.md). */
-export const SHORTS_CAPTION_OPTIONS: CaptionOptions = { maxChars: 12, maxGap: 0.35, minDuration: 0.35 };
+/** Vertical videos: 1-3 words at a time, read at a glance on a phone (docs/SHORT_FORM.md). */
+export const SHORT_FORM_CAPTION_OPTIONS: CaptionOptions = { maxChars: 12, maxGap: 0.35, minDuration: 0.35 };
 /** A vertical caption longer than this goes onto two lines (~840 px of bold 96 px text fits about 16 characters). */
-export const SHORTS_CAPTION_LINE = 16;
+export const SHORT_FORM_CAPTION_LINE = 16;
 
 export const captionOptionsFor = (project: Project): CaptionOptions =>
-  project.project.height > project.project.width ? SHORTS_CAPTION_OPTIONS : DEFAULT_CAPTION_OPTIONS;
+  project.project.height > project.project.width ? SHORT_FORM_CAPTION_OPTIONS : DEFAULT_CAPTION_OPTIONS;
 
 /** Text has no automatic wrapping, so a caption longer than `max` characters is broken into two lines at the space nearest its middle. */
 export function wrapCaption(text: string, max: number): string {
@@ -198,8 +198,8 @@ export function applyCaptions(project: Project, captions: Caption[], style: Part
   }
   const { width: W, height: H } = project.project;
   const vertical = H > W;
-  // Landscape: subtitle lines near the bottom. Vertical (Shorts): big words in the lower middle, above the area
-  // where YouTube draws the title and channel name, popping in on each chunk.
+  // Landscape: subtitle lines near the bottom. Vertical (short form): big words in the lower middle, above the area
+  // where apps draw the title and channel name, popping in on each chunk.
   // Raw (unparsed) values: defaultsFor() parses them, which turns `ease: 'back'` into its full form.
   const base: Record<string, unknown> = vertical
     ? {
@@ -225,7 +225,7 @@ export function applyCaptions(project: Project, captions: Caption[], style: Part
       ...base,
       start: c.start,
       duration: Math.max(0.1, c.end - c.start),
-      text: vertical ? wrapCaption(c.text, SHORTS_CAPTION_LINE) : c.text,
+      text: vertical ? wrapCaption(c.text, SHORT_FORM_CAPTION_LINE) : c.text,
       note: CAPTION_NOTE,
     });
     insertObject(project, track.id, { ...obj, ...style, note: CAPTION_NOTE } as TextObject, false);

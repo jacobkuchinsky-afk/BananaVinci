@@ -58,7 +58,7 @@ format: 1               # format version (always 1 for now)
 
 project:                # canvas / output settings
   name: My Video
-  width: 1920           # pixels (a YouTube Short: 1080 × 1920, see docs/SHORTS.md)
+  width: 1920           # pixels (short form: 1080 × 1920, see docs/SHORT_FORM.md)
   height: 1080
   fps: 30
   background: "#000000" # color behind everything
@@ -517,9 +517,9 @@ Words that the edit cuts out are not listed. Muted, disabled and zero-volume cli
   word's end.
 - **Captions:** the `--captions` flag (or **Add captions**) creates text objects with `note: auto-caption` on a
   "Captions" track. Re-running replaces only those, and you can restyle them like any text object.
-  In a **vertical** project (height > width) they come out Shorts-style instead: 1–3 words at a time (about 12
-  characters, two lines past 16), 5% of the height, thick outline, a 0.12 s pop-in, centred on the Shorts safe area.
-  See `docs/SHORTS.md`.
+  In a **vertical** project (height > width) they come out in short form style instead: 1–3 words at a time (about 12
+  characters, two lines past 16), 5% of the height, thick outline, a 0.12 s pop-in, centred on the area that apps don't cover.
+  See `docs/SHORT_FORM.md`.
 
 ## Asset library
 

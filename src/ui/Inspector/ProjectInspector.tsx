@@ -7,7 +7,7 @@ const SIZES: [width: number, height: number, name: string][] = [
   [1920, 1080, '1080p landscape'],
   [1280, 720, '720p landscape'],
   [3840, 2160, '4K UHD'],
-  [1080, 1920, 'Vertical / Shorts'],
+  [1080, 1920, 'Vertical / short form'],
   [1080, 1080, 'Square'],
   [1080, 1350, 'Portrait 4:5'],
 ];

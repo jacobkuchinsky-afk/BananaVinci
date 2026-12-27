@@ -383,7 +383,7 @@ export function defaultsFor<T extends TimelineObject>(type: T['type'], extra: Re
 
 export type ProjectFormat = 'long' | 'short';
 
-/** A new project: `long` = 1920×1080 landscape, `short` = 1080×1920 vertical (YouTube Shorts, docs/SHORTS.md). */
+/** A new project: `long` = 1920×1080 landscape, `short` = 1080×1920 vertical (short form, docs/SHORT_FORM.md). */
 export function emptyProject(name = 'Untitled', format: ProjectFormat = 'long'): Project {
   return ProjectSchema.parse({
     project: format === 'short' ? { name, width: 1080, height: 1920, fps: 30 } : { name },

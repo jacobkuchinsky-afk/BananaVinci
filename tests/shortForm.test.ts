@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseProject } from '../src/format/parse';
 import { emptyProject } from '../src/format/schema';
-import { SHORTS_SAFE_AREA, SHORTS_UI_ZONES, shortsWarnings } from '../src/format/shorts';
+import { SHORT_FORM_SAFE_AREA, SHORT_FORM_UI_ZONES, shortFormWarnings } from '../src/format/shortForm';
 import { applyCaptions, buildCaptions, captionOptionsFor, timelineTranscript, wrapCaption, type SourceTranscript } from '../src/format/transcript';
 
 const parse = (yaml: string) => {
@@ -19,31 +19,31 @@ tracks:
   - { id: A1, kind: audio, objects: ${objects} }
 `);
 
-describe('shorts checks', () => {
+describe('short form checks', () => {
   it('a new short project is 1080×1920 and passes', () => {
     const p = emptyProject('x', 'short');
     expect([p.project.width, p.project.height]).toEqual([1080, 1920]);
-    expect(shortsWarnings(vertical('[ { type: audio, source: talk, start: 0, duration: 30 } ]'))).toEqual([]);
+    expect(shortFormWarnings(vertical('[ { type: audio, source: talk, start: 0, duration: 30 } ]'))).toEqual([]);
   });
 
   it('flags a vertical video over 3 minutes, a non-9:16 canvas and an empty first frame', () => {
-    expect(shortsWarnings(vertical('[ { type: audio, source: talk, start: 0, duration: 181 } ]'))[0]).toMatch(/180 s/);
-    expect(shortsWarnings(vertical('[]', 'width: 1080, height: 1350')).join()).toMatch(/not 9:16/);
+    expect(shortFormWarnings(vertical('[ { type: audio, source: talk, start: 0, duration: 181 } ]'))[0]).toMatch(/180 s/);
+    expect(shortFormWarnings(vertical('[]', 'width: 1080, height: 1350')).join()).toMatch(/not 9:16/);
     const late = parse(`
 project: { width: 1080, height: 1920 }
 library: [ { id: pic, file: media/pic.png, kind: image } ]
 tracks: [ { id: V1, kind: video, objects: [ { type: image, source: pic, start: 1, duration: 5 } ] } ]
 `);
-    expect(shortsWarnings(late).join()).toMatch(/first frame/);
+    expect(shortFormWarnings(late).join()).toMatch(/first frame/);
   });
 
   it('never checks landscape projects', () => {
-    expect(shortsWarnings(emptyProject('x', 'long'))).toEqual([]);
+    expect(shortFormWarnings(emptyProject('x', 'long'))).toEqual([]);
   });
 
   it('the safe area touches no UI zone', () => {
-    const a = SHORTS_SAFE_AREA;
-    for (const z of SHORTS_UI_ZONES) {
+    const a = SHORT_FORM_SAFE_AREA;
+    for (const z of SHORT_FORM_UI_ZONES) {
       const overlap = a.x < z.x + z.w && z.x < a.x + a.w && a.y < z.y + z.h && z.y < a.y + a.h;
       expect(overlap, z.name).toBe(false);
     }
@@ -75,8 +75,8 @@ describe('vertical captions', () => {
       if (o.type !== 'text') throw new Error('not text');
       for (const line of o.text.split('\n')) expect(line.length, o.text).toBeLessThanOrEqual(16);
       const y = 1920 / 2 + (o.transform.y as number);
-      expect(y).toBeGreaterThan(SHORTS_SAFE_AREA.y);
-      expect(y + (o.size as number) * 2).toBeLessThan(SHORTS_SAFE_AREA.y + SHORTS_SAFE_AREA.h);
+      expect(y).toBeGreaterThan(SHORT_FORM_SAFE_AREA.y);
+      expect(y + (o.size as number) * 2).toBeLessThan(SHORT_FORM_SAFE_AREA.y + SHORT_FORM_SAFE_AREA.h);
       expect(typeof o.transform.scale).toBe('object'); // pop-in keyframes
     }
   });
