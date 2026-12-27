@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource.git"
+    "url": "git+https://github.com/jacobkuchinsky-afk/BananaVinci.git"
   },
   "keywords": [
     "video-editor",

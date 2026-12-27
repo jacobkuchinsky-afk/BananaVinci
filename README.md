@@ -5,7 +5,7 @@
 <p align="center"><b>A video editor where every project is one text file you can read.</b></p>
 
 <p align="center">
-  <a href="https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource/actions/workflows/ci.yml"><img src="https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/jacobkuchinsky-afk/BananaVinci/actions/workflows/ci.yml"><img src="https://github.com/jacobkuchinsky-afk/BananaVinci/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-lightgrey" alt="Runs on Windows, macOS and Linux">
 </p>
@@ -38,8 +38,8 @@ You need [Node.js](https://nodejs.org) 22.12 or newer (20.19 also works), ffmpeg
 | Debian, Ubuntu | `sudo apt install ffmpeg` |
 
 ```bash
-git clone https://github.com/jacobkuchinsky-afk/BananaVinci-OpenSource.git
-cd BananaVinci-OpenSource
+git clone https://github.com/jacobkuchinsky-afk/BananaVinci.git
+cd BananaVinci
 npm install
 npm start
 ```
