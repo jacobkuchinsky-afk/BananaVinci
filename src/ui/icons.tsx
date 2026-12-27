@@ -69,12 +69,10 @@ export function Icon({ name, size = 15, ...rest }: { name: IconName; size?: numb
   );
 }
 
-export function Logo({ size = 18 }: { size?: number }) {
+export function Logo({ size = 20 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16">
-      <rect width="16" height="16" rx="3.5" fill="#1c1c1f" stroke="#34343a" />
-      <path d="M3 10.5c3 2.4 8 1.4 10-5" stroke="#facc15" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-      <circle cx="13" cy="5" r="0.9" fill="#3b82f6" />
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#facc15" d="M23.18 3.51c0.91 2.62 0.57 5.58 -0.56 8.07c-0.34 0.76 -0.77 1.47 -1.24 2.14l-4.63 -3.75c1.01 -1.05 1.8 -2.28 2.32 -3.64c0.31 -0.8 0.51 -1.63 0.71 -2.47zM20.89 16.71c-1.45 1.46 -3.21 2.57 -5.16 3.22c-0.84 0.28 -1.69 0.46 -2.57 0.57l-0.88 -6.2c1.62 -0.32 3.12 -1.02 4.4 -2.05zM10.51 19.04c-1.08 -0.05 -2.14 -0.21 -3.18 -0.52c-2.97 -0.88 -5.71 -2.92 -7.03 -5.77l2.7 -2.11c0.78 0.5 1.56 0.99 2.41 1.37c1.6 0.71 3.32 1.02 5.06 0.9z" />
     </svg>
   );
 }
