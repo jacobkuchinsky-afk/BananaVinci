@@ -75,7 +75,7 @@ export async function runExport(project: Project, opts: ExportOptions) {
   try {
     show({ status: 'preparing' });
     const sourceOf = await clipSources(project, projectName, opts.start, opts.end);
-    await Promise.all([waitForImages(project), ensureFonts(project)]);
+    await Promise.all([waitForImages(project.library), ensureFonts(project)]);
     encoder = await createFrameEncoder(canvas, { fps, crf: opts.crf }, { send: sendFrame, changed: () => changed(), failed: fail });
     stop.signal.throwIfAborted();
     send({
@@ -128,7 +128,7 @@ export async function runExport(project: Project, opts: ExportOptions) {
 }
 
 /** Move a video to a time, and wait until that frame can be drawn (or give up after a while and draw what's there). */
-function seek(v: HTMLVideoElement, time: number): Promise<void> {
+export function seek(v: HTMLVideoElement, time: number): Promise<void> {
   return new Promise((resolve) => {
     if (Math.abs(v.currentTime - time) < 1e-3 && v.readyState >= 2) return resolve();
     const go = () => (v.currentTime = time);
@@ -145,9 +145,9 @@ function seek(v: HTMLVideoElement, time: number): Promise<void> {
   });
 }
 
-/** Load every image in the library (`getImage` starts loading the ones that weren't used yet). */
-function waitForImages(p: Project): Promise<void> {
-  const images = p.library.filter((l) => l.kind === 'image');
+/** Load the images among these library items (`getImage` starts loading the ones that weren't used yet). */
+export function waitForImages(library: LibraryItem[]): Promise<void> {
+  const images = library.filter((l) => l.kind === 'image');
   const missing = () => images.filter((l) => (getImage(l), !imageReady(l))).length > 0;
   return new Promise((resolve) => {
     const done = () => {

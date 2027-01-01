@@ -33,6 +33,7 @@ The tests need ffmpeg. They work in a temporary folder and never touch your proj
 | A server route | `server/routes/`, and `src/state/api.ts` for the browser's side |
 | A message between server and browser | `src/shared/protocol.ts` |
 | A command-line tool | `cli/`. The comment at the top of each file is its help text |
+| A tool for AI agents | `mcp/tools/`. The tests in `tests/mcp/` start the real server |
 
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) explains how these parts work together.
 

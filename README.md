@@ -133,6 +133,34 @@ The agent edits the file, and you see the result right away. [`AGENTS.md`](AGENT
 `npm run check` tells it about its own mistakes. When it needs a picture or a sound that you don't have yet, it can ask
 for it, and a box appears in the editor where you drop the file.
 
+### From any chat: the MCP server
+
+With the MCP server, an AI can work on your videos from any folder, and the editor doesn't have to be open. It still edits
+the project file as text. The server's tools do the rest: list your projects, check a file, show the finished picture at
+any moment, transcribe, export, find or ask for media, and talk to BananaVinci3D.
+
+For Claude Code, run this in the BananaVinci folder. It works in PowerShell, bash and zsh:
+
+```bash
+claude mcp add bananavinci --scope user -- "$(node -p process.execPath)" "$PWD/mcp/server.mjs"
+```
+
+Chats that are already open see the tools after a restart. Other programs take the same two full paths:
+
+```json
+{
+  "mcpServers": {
+    "bananavinci": {
+      "command": "/full/path/to/node",
+      "args": ["/full/path/to/BananaVinci/mcp/server.mjs"]
+    }
+  }
+}
+```
+
+To draw pictures and export, the server uses your editor if it is running. Otherwise it starts one without a window, and
+stops it after five minutes without work.
+
 ## 3D with BananaVinci3D
 
 With BananaVinci3D on the same computer, right-click a clip and choose **Open in 3D** to put 3D things into it, or make a new

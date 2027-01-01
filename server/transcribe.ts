@@ -84,11 +84,12 @@ export function loadSourceTranscripts(name: string, project: Project): Record<st
 
 /**
  * Transcribe every speech-carrying library item that has no up-to-date transcript (or all of
- * them with `force`). Calls `onProgress` along the way. Returns the ids that were transcribed.
+ * them with `force`). Calls `onProgress` along the way. Returns the ids that were transcribed. An abort of `signal` stops it
+ * with an error; what was finished by then is kept.
  */
 export async function transcribeProject(
   name: string,
-  opts: { model?: string; force?: boolean; ids?: string[] } = {},
+  opts: { model?: string; force?: boolean; ids?: string[]; signal?: AbortSignal } = {},
   onProgress: (p: SttProgress) => void = () => {},
 ): Promise<string[]> {
   const engine = await checkEngine();
@@ -105,6 +106,7 @@ export async function transcribeProject(
   const todo = speechItems(project).filter((item) => (!opts.ids || opts.ids.includes(item.id)) && (opts.force || !isFresh(name, item, readJson(sourcePath(name, item.id)))));
   const done: string[] = [];
   for (let i = 0; i < todo.length; i++) {
+    opts.signal?.throwIfAborted();
     const item = todo[i];
     const base = { item: item.id, index: i + 1, total: todo.length };
     onProgress({ phase: 'preparing', ...base, pct: 0 });
@@ -116,6 +118,7 @@ export async function transcribeProject(
       await ffmpeg(['-i', path.join(dir, item.file), '-vn', '-ac', '1', '-ar', '16000', wav]);
       await runPython('stt_worker.py', [wav, json, '--model', model], {
         env: cachedModels().includes(model) ? { HF_HUB_OFFLINE: '1' } : {}, // already downloaded: stay off the network
+        signal: opts.signal,
         onLine: (line) => {
           const pct = /^PROGRESS ([\d.]+)/.exec(line)?.[1];
           if (pct) onProgress({ phase: 'transcribing', ...base, pct: Number(pct) });

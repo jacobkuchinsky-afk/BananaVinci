@@ -1,9 +1,11 @@
 import { createRoot } from 'react-dom/client';
 import * as exporter from './engine/export/exporter';
+import * as stills from './engine/export/stills';
 import * as playback from './engine/playback';
 import * as recorder from './engine/recorder';
 import { install } from './install';
 import { api } from './state/api';
+import { isConnected } from './state/live';
 import { loadSetting } from './state/storage';
 import * as store from './state/store';
 import { openProject } from './state/sync';
@@ -18,13 +20,13 @@ async function openFirstProject() {
   else store.editor.set({ dialog: 'new' });
 }
 
-// For the browser console and for `npm run export`: bv.editor.get().project, bv.store.undo(), ...
+// For the browser console and server/headless.ts: bv.editor.get().project, bv.store.undo(), ...
 declare global {
   interface Window {
     bv: object;
   }
 }
-window.bv = { editor: store.editor, store, playback, recorder, exporter };
+window.bv = { editor: store.editor, store, playback, recorder, exporter, stills, isConnected };
 
 install();
 createRoot(document.getElementById('root')!).render(<App />);

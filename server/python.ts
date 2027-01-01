@@ -30,9 +30,11 @@ export function startPython(script: PythonScript, args: string[] = [], env: Node
 }
 
 /** Run a helper to the end, passing each line it prints to `onLine`. Throws with the last lines of its error output. */
-export function runPython(script: PythonScript, args: string[], opts: { onLine?: (line: string) => void; env?: NodeJS.ProcessEnv } = {}): Promise<void> {
+export function runPython(script: PythonScript, args: string[], opts: { onLine?: (line: string) => void; env?: NodeJS.ProcessEnv; signal?: AbortSignal } = {}): Promise<void> {
   return new Promise((resolve, reject) => {
     const child = startPython(script, args, opts.env);
+    opts.signal?.addEventListener('abort', () => child.kill(), { once: true });
+    if (opts.signal?.aborted) child.kill();
     let errors = '';
     child.stderr.on('data', (d) => (errors = (errors + d).slice(-4000)));
     readline.createInterface({ input: child.stdout }).on('line', (line) => opts.onLine?.(line));

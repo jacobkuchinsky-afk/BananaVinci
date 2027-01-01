@@ -28,7 +28,7 @@ import YAML from 'yaml';
 import { cleanTags, searchAssets, type Asset, type AssetRequest } from '../src/format/assets';
 import type { AddAssetsResult, LibraryAsset } from '../src/shared/protocol';
 import { addAssets, assetPath, catalog, findAsset, getAsset, listAssets, removeAsset, scanLinkedFolders, unlinkFolder, updateAsset } from '../server/assets/catalog';
-import { resolveAssetRefs } from '../server/assets/inProjects';
+import { useAsset } from '../server/assets/inProjects';
 import { addRequest, removeRequest, requests } from '../server/assets/requests';
 import { findProjectFile, help, main, show } from './shared';
 
@@ -100,18 +100,9 @@ const commands: Record<string, () => Promise<void> | void> = {
   remove: async () => console.log(`removed ${(await removeAsset(need(0))).name}`),
 
   async use() {
-    const asset = getAsset(need(0));
     const file = findProjectFile(need(1));
-    const doc = YAML.parseDocument(fs.readFileSync(file, 'utf8'));
-    const library = (doc.toJS()?.library ?? []) as { id?: string; asset?: string }[];
-    const already = library.find((l) => l?.asset === asset.name);
-    if (already && !opts.id) return console.log(`✓ already in ${show(file)}. Use it with  source: ${already.id}`);
-    if (!YAML.isSeq(doc.get('library'))) doc.set('library', doc.createNode([]));
-    doc.addIn(['library'], doc.createNode({ asset: asset.name, ...(opts.id ? { id: opts.id } : {}) }));
-    fs.writeFileSync(file, doc.toString({ lineWidth: 0 }));
-    const { resolved, errors } = await resolveAssetRefs(file);
-    for (const r of resolved) console.log(`✓ ${show(file)}: copied to ${r.file}. Use it with  source: ${r.id}`);
-    if (errors.length) throw new Error(errors.join('\n'));
+    const used = await useAsset(file, need(0), opts.id);
+    console.log(used.isNew ? `✓ ${show(file)}: copied to ${used.file}. Use it with  source: ${used.id}` : `✓ already in ${show(file)}. Use it with  source: ${used.id}`);
   },
 
   async request() {

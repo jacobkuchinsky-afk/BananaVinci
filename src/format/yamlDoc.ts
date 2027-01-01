@@ -18,8 +18,11 @@ export interface YamlDoc {
   raw: unknown;
   /** Report a problem at `path`. `at` picks a different line to point at. */
   issue(message: string, path: YamlPath, at?: YamlPath): FormatIssue;
-  /** `expected` describes what belongs at a path where the schema allows several different shapes. */
-  validate<S extends z.ZodType>(schema: S, expected?: (path: YamlPath) => string): Validated<z.output<S>>;
+  /**
+   * `expected` describes what belongs at a path where the schema allows several different shapes, and `hint` says in one
+   * sentence what to do about an unknown property.
+   */
+  validate<S extends z.ZodType>(schema: S, expected?: (path: YamlPath) => string, hint?: (path: YamlPath, key: string) => string): Validated<z.output<S>>;
 }
 
 export function openYaml(text: string): { ok: true; doc: YamlDoc } | { ok: false; errors: FormatIssue[] } {
@@ -45,13 +48,13 @@ export function openYaml(text: string): { ok: true; doc: YamlDoc } | { ok: false
     doc: {
       raw,
       issue,
-      validate(schema, expected = () => 'a different value') {
+      validate(schema, expected = () => 'a different value', hint = () => '') {
         const r = schema.safeParse(raw);
         if (r.success) return { ok: true, value: r.data };
         return {
           ok: false,
           errors: r.error.issues.map((i) => {
-            const { message, path, at } = explain(i as ZodIssue, [], raw, expected);
+            const { message, path, at } = explain(i as ZodIssue, [], raw, expected, hint);
             return issue(message, path, at);
           }),
         };
@@ -62,11 +65,17 @@ export function openYaml(text: string): { ok: true; doc: YamlDoc } | { ok: false
 
 type ZodIssue = z.core.$ZodIssue;
 
-function explain(i: ZodIssue, parent: YamlPath, raw: unknown, expected: (path: YamlPath) => string): { message: string; path: YamlPath; at?: YamlPath } {
+function explain(
+  i: ZodIssue,
+  parent: YamlPath,
+  raw: unknown,
+  expected: (path: YamlPath) => string,
+  hint: (path: YamlPath, key: string) => string,
+): { message: string; path: YamlPath; at?: YamlPath } {
   const path = [...parent, ...(i.path as YamlPath)];
   switch (i.code) {
     case 'unrecognized_keys':
-      return { message: `unknown property ${i.keys.map((k) => `"${k}"`).join(', ')}`, path, at: [...path, i.keys[0]] };
+      return { message: i.keys.map((k) => `unknown property "${k}". ${hint(path, k)}`.trim()).join(' '), path, at: [...path, i.keys[0]] };
     case 'invalid_type':
       return { message: `expected ${i.expected}, got ${typeName(valueIn(raw, path))}`, path };
     case 'invalid_union': {
@@ -75,7 +84,7 @@ function explain(i: ZodIssue, parent: YamlPath, raw: unknown, expected: (path: Y
       // a wrong value says more than "this isn't even the right type".
       const score = (x: ZodIssue) => x.path.length * 10 + (x.code === 'invalid_type' ? 0 : 1);
       const closest = i.errors.flat().sort((a, b) => score(b) - score(a))[0];
-      if (closest && score(closest) > 0) return explain(closest, path, raw, expected);
+      if (closest && score(closest) > 0) return explain(closest, path, raw, expected, hint);
       return { message: `expected ${expected(path)}`, path };
     }
     default:

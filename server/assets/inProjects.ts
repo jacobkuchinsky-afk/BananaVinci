@@ -33,15 +33,46 @@ export interface ResolvedRefs {
  * file, kind and size. Edits the YAML in place, so comments survive.
  */
 export async function resolveAssetRefs(bananaFile: string): Promise<ResolvedRefs> {
+  if (!readPending(bananaFile).pending.length) return { resolved: [], errors: [] };
+  // An open editor, `npm run check` and the MCP server all do this after a change. Without taking turns, every asset was
+  // copied twice.
+  return oneAtATime(path.join(path.dirname(bananaFile), 'media', '.copying'), () => copyPending(bananaFile));
+}
+
+function readPending(bananaFile: string) {
   const text = fs.readFileSync(bananaFile, 'utf8');
-  const out: ResolvedRefs = { resolved: [], errors: [] };
-  let raw: unknown;
   try {
-    raw = YAML.parse(text);
+    const raw: unknown = YAML.parse(text);
+    return { text, raw, pending: unresolvedAssets(raw) };
   } catch {
-    return out; // syntax errors are reported by the normal parser
+    return { text, raw: null, pending: [] }; // syntax errors are reported by the normal parser
   }
-  const pending = unresolvedAssets(raw);
+}
+
+/** Across programs too: whoever makes the folder `lock` goes first. One that was left behind by a crash expires. */
+async function oneAtATime<T>(lock: string, work: () => Promise<T>): Promise<T> {
+  fs.mkdirSync(path.dirname(lock), { recursive: true });
+  for (;;) {
+    try {
+      fs.mkdirSync(lock);
+      break;
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+      const made = fs.statSync(lock, { throwIfNoEntry: false })?.mtimeMs ?? 0;
+      if (Date.now() - made > 60_000) fs.rmSync(lock, { recursive: true, force: true });
+      else await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  }
+  try {
+    return await work();
+  } finally {
+    fs.rmSync(lock, { recursive: true, force: true });
+  }
+}
+
+async function copyPending(bananaFile: string): Promise<ResolvedRefs> {
+  const { text, raw, pending } = readPending(bananaFile);
+  const out: ResolvedRefs = { resolved: [], errors: [] };
   if (!pending.length) return out;
   const doc = YAML.parseDocument(text);
   const lib = (raw as { library: (Partial<LibraryItem> | null)[] }).library;
@@ -65,6 +96,34 @@ export async function resolveAssetRefs(bananaFile: string): Promise<ResolvedRefs
   }
   if (out.resolved.length) fs.writeFileSync(bananaFile, doc.toString({ lineWidth: 0 }), 'utf8');
   return out;
+}
+
+/**
+ * Copy an asset into a project and list it in the project's library. An asset that is there already stays as it is, unless
+ * `id` asks for it under another one. The entry is written complete, so an open editor has nothing left to copy.
+ */
+export async function useAsset(bananaFile: string, name: string, id?: string): Promise<{ id: string; file: string; isNew: boolean }> {
+  const asset = getAsset(name).name;
+  const read = () => {
+    const doc = YAML.parseDocument(fs.readFileSync(bananaFile, 'utf8'));
+    if (doc.errors.length) throw new Error(`${path.basename(bananaFile)} has errors. Fix them first: ${doc.errors[0].message.split('\n')[0]}`);
+    return { doc, library: (doc.toJS()?.library ?? []) as Partial<LibraryItem>[] };
+  };
+  const { library } = read();
+  const taken = (l: Partial<LibraryItem>[]) => id && l.some((item) => item?.id === id && item.asset !== asset);
+  if (taken(library)) throw new Error(`the library of this project already has something else with the id "${id}"`);
+  const there = library.find((l) => l?.asset === asset && l.id && l.file && (!id || l.id === id));
+  if (there) return { id: there.id!, file: there.file!, isNew: false };
+
+  const { suggestedId, ...item } = await copyAssetIntoProject(path.dirname(bananaFile), asset);
+  const now = read(); // the file may have changed while the asset was copied
+  const entry = { id: id ?? uniqueAssetName(suggestedId, now.library.flatMap((l) => l?.id ?? [])), ...item };
+  if (!YAML.isSeq(now.doc.get('library'))) now.doc.set('library', now.doc.createNode([]));
+  const list = now.doc.get('library') as YAML.YAMLSeq;
+  if (!list.items.length) list.flow = false; // `library: []`
+  list.add(now.doc.createNode(entry, { flow: true }));
+  fs.writeFileSync(bananaFile, now.doc.toString({ lineWidth: 0 }), 'utf8');
+  return { id: entry.id, file: entry.file, isNew: true };
 }
 
 /** Copy one of a project's media files into the asset library. */

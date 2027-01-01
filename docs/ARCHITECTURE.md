@@ -35,6 +35,7 @@ flowchart LR
 | `src/ui/` | React panels | everything in `src/` |
 | `server/` | Files, media import, ffmpeg, speech-to-text | `src/format`, `src/shared` |
 | `cli/` | The `npm run …` tools | `server`, `src/format`, and types from anywhere |
+| `mcp/` | The MCP server. Its tools only call what the folders above do, all of it through `mcp/editorCode.ts` | `server`, `src/format` |
 | `python/` | Three small helpers for faster-whisper and rembg | |
 
 ## The project is one value

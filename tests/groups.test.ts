@@ -60,7 +60,7 @@ tracks:
 `);
     expect(bad.ok).toBe(false);
     if (!bad.ok) {
-      expect(bad.errors.map((e) => e.message)).toEqual(['source "nope" is not in the library', "adjustment objects can't go inside a group"]);
+      expect(bad.errors.map((e) => e.message)).toEqual(['source "nope" is not in the library. Add it under library:', "adjustment objects can't go inside a group. Put it directly on a video track"]);
       expect(bad.errors[0].path).toBe('tracks[0].objects[0].objects[0].source');
     }
   });

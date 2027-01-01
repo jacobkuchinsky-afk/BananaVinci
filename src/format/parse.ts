@@ -1,6 +1,7 @@
 // YAML text -> validated Project.
 // Lenient: missing properties get defaults and missing ids get generated.
 // Strict: unknown keys, wrong types and dangling references are errors, reported with a line number.
+import { closest, whereItBelongs } from './hints';
 import { EASE_PRESETS, ProjectSchema, trackKindFor, type Project, type TimelineObject } from './schema';
 import { openYaml, type FormatIssue, type YamlDoc, type YamlPath } from './yamlDoc';
 
@@ -23,10 +24,13 @@ export function parseProject(text: string): ParseResult {
     };
   }
 
-  const res = doc.validate(ProjectSchema, (path) =>
-    path[path.length - 1] === 'ease'
-      ? `an ease name (${EASE_PRESETS.join(', ')}) or { type: back | spring | bezier, … }`
-      : 'a number or { keyframes: [ { t, v, ease } ] }',
+  const res = doc.validate(
+    ProjectSchema,
+    (path) =>
+      path[path.length - 1] === 'ease'
+        ? `an ease name (${EASE_PRESETS.join(', ')}) or { type: back | spring | bezier, … }`
+        : 'a number or { keyframes: [ { t, v, ease } ] }',
+    (path, key) => whereItBelongs(doc.raw, path, key),
   );
   if (!res.ok) return res;
 
@@ -62,12 +66,15 @@ function checkReferences(project: Project, issue: YamlDoc['issue']) {
     trackIds.add(track.id);
     const check = (o: TimelineObject, p: YamlPath, inGroup: boolean) => {
       if (!inGroup && trackKindFor(o.type) !== track.kind)
-        errors.push(issue(`a ${o.type} object can't go on ${track.kind} track "${track.id}"`, p));
+        errors.push(issue(`a ${o.type} object can't go on ${track.kind} track "${track.id}". Move it to a track with kind: ${trackKindFor(o.type)}`, p));
       if (inGroup && o.type === 'adjustment')
-        errors.push(issue(`adjustment objects can't go inside a group`, p));
+        errors.push(issue(`adjustment objects can't go inside a group. Put it directly on a video track`, p));
       if ('source' in o) {
         const kind = libKind.get(o.source);
-        if (!kind) errors.push(issue(`source "${o.source}" is not in the library`, [...p, 'source']));
+        if (!kind) {
+          const meant = closest(o.source, libIds);
+          errors.push(issue(`source "${o.source}" is not in the library. ${meant ? `Did you mean "${meant}"?` : 'Add it under library:'}`, [...p, 'source']));
+        }
         else if (kind !== o.type && !(o.type === 'audio' && kind === 'video'))
           errors.push(issue(`source "${o.source}" is ${kind}, but object type is ${o.type}`, [...p, 'source']));
       }

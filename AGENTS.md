@@ -10,6 +10,24 @@ file. If the person has the editor open, it reloads the file when you save it.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): read them before you change the
   editor's own code.
 
+## The `bananavinci` tools
+
+This editor has an MCP server. If you have its tools, use them in place of the commands in this file. They do the same work,
+and they don't need the editor to be open. **You still edit the project file as text**: no tool adds, moves or changes
+clips, titles or keyframes.
+
+| Tool | In place of |
+|---|---|
+| `list_projects`, `new_project` | looking through `projects/`. Start every short with `new_project`, which adds the kit files |
+| `timeline` | reading a long project file to find what is where, and which words are spoken when |
+| `check_project` | `npm run check`. Call it after every edit |
+| `look` | exporting a draft and taking frames from it. It draws exactly what the export draws |
+| `transcribe`, `export`, `job` | `npm run transcribe` and `npm run export`. They answer at once, and `job` waits for the result |
+| `find_asset`, `use_asset`, `request_asset`, `bring_in` | `npm run asset`, and copying files into `media/` |
+| `shots_3d`, `open_in_3d`, `new_3d_shot`, `show_version` | `npm run 3d` |
+
+The loop is: edit the file, `check_project`, `look`, and again until the picture is right.
+
 ## Editing a video
 
 1. Read the project file again before every change. The person may have edited it since you last looked.

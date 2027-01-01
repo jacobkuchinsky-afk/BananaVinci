@@ -109,11 +109,12 @@ function frameAt(a: Anim, t: number): ImageBitmap {
   return a.frames[lo];
 }
 
-/** True once an image item can be drawn in its final form (export waits for this). */
+/** True once an image item can be drawn in its final form, or turned out to be unreadable (export waits for this). */
 export function imageReady(item: LibraryItem): boolean {
-  const a = anims.get(mediaUrl(item));
+  const url = mediaUrl(item);
+  const a = anims.get(url);
   if (a && typeof a === 'object') return true;
-  return a === 'static' && getImage(item) !== null;
+  return a === 'static' && (getImage(item) !== null || images.get(url)!.complete);
 }
 
 /**
