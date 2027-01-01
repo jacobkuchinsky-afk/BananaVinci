@@ -49,7 +49,7 @@ a program of its own and may not be installed. `npm run 3d` says where it is. If
 
 Switch by yourself when a job needs the other one. You don't have to ask.
 
-1. `npm run 3d -- open <project> <clip id>` makes `projects/<project>/3d/<clip id>/` around what a clip shows. For a shot
+1. `npm run 3d -- open <project> <clip id>` makes a scene in `projects/<project>/3d/` around what a clip shows. For a shot
    without a video: `npm run 3d -- new <project> <name> --at 12 --seconds 5`, with `--transparent` to lay it over other clips.
 2. Read the `AGENTS.md` of BananaVinci3D, which `npm run 3d` names, and work on the scene with its `bananavinci3d` tools. Give
    them the scene's full path, which step 1 printed.

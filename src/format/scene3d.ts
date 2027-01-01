@@ -30,5 +30,5 @@ export function showInstead(o: ShotObject, now: LibraryItem | undefined, to: Lib
   const whole = !o.scene3d?.original && o.in === 0 && now?.duration !== undefined && Math.abs(o.duration * o.speed - now.duration) < SLACK;
   if (whole && Number.isFinite(length)) return { source: to.id, duration: length / o.speed };
   if (start < -SLACK || start + o.duration * o.speed > length + SLACK) return null;
-  return { source: to.id, in: Math.max(0, start) };
+  return { source: to.id, in: Number(Math.max(0, start).toFixed(4)) };
 }
