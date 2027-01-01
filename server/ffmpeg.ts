@@ -52,6 +52,8 @@ export interface Probe {
   videoCodec?: string;
   audioCodec?: string;
   pixFmt?: string;
+  /** The picture has see-through parts. */
+  hasAlpha?: boolean;
 }
 
 /** Size, length and codecs of a media file. Empty when ffprobe can't read it. */
@@ -78,6 +80,8 @@ export async function probe(file: string): Promise<Probe> {
       videoCodec: v?.codec_name,
       audioCodec: a?.codec_name,
       pixFmt: v?.pix_fmt,
+      // VP8 and VP9 keep it beside the picture, where only this tag tells
+      hasAlpha: /^(yuva|gbrap|rgba|bgra|argb|abgr|ya\d)/.test(v?.pix_fmt ?? '') || (v?.tags?.alpha_mode ?? v?.tags?.ALPHA_MODE) === '1',
     };
   } catch {
     return {};

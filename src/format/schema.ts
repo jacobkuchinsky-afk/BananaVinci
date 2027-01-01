@@ -155,6 +155,11 @@ const media = {
   source: z.string().min(1), // id of a library item
 };
 
+/** A 3D scene of this project, made with BananaVinci3D. */
+const sceneFolder = z.string().regex(/^3d\/[^/\\]+$/, 'must be a folder like 3d/my-shot');
+/** On a clip: the scene its picture comes from, and the library item it showed before (see scene3d.ts). */
+const scene3d = { scene3d: z.object({ folder: sceneFolder, original: z.string().optional() }).strict().optional() };
+
 const timed = {
   in: z.number().min(0).default(0), // seconds into the source file where playback starts
   speed: z.number().min(0.1).max(16).default(1),
@@ -174,6 +179,7 @@ export const VideoObjectSchema = z
     fit: FIT.default('contain'),
     ...visual,
     crop: CropSchema.prefault({}),
+    ...scene3d,
   })
   .strict();
 
@@ -185,6 +191,7 @@ export const ImageObjectSchema = z
     fit: FIT.default('contain'),
     ...visual,
     crop: CropSchema.prefault({}),
+    ...scene3d,
   })
   .strict();
 
@@ -306,6 +313,11 @@ export const LibraryItemSchema = z
     duration: z.number().optional(), // seconds (video/audio)
     hasAudio: z.boolean().optional(), // video files with a sound track
     asset: z.string().optional(), // name in the shared asset library this file was copied from (assets/assets.yaml)
+    // a render of one of the project's 3D scenes. offset = the second of the filmed video that it begins at
+    scene3d: z
+      .object({ folder: sceneFolder, version: z.number().int().positive(), quality: z.enum(['proof', 'final', 'reference']).default('final'), offset: z.number().min(0).default(0) })
+      .strict()
+      .optional(),
   })
   .strict();
 

@@ -84,6 +84,14 @@ every frame. That is why an export looks like the preview.
 The browser waits for the server before it sends more, so memory use stays flat. A browser stops decoding video in a
 hidden tab, so the export pauses until the tab is visible again.
 
+## The link with BananaVinci3D
+
+`server/programs.ts` finds the other program: each one leaves a note in `~/.bananavinci/programs/` when it starts, and the folders
+next to this one are searched, too. `server/scene3d.ts` makes the scenes and takes the renders back, for both the server and
+`npm run 3d`. It edits the project file in place, so comments stay. BananaVinci3D calls `npm run 3d -- bring … --json` when a
+render is done, so the command's arguments and its JSON are an interface between the two. `src/format/scene3d.ts` works out
+which version a clip can show without losing its place.
+
 ## Safety
 
 The server can read and write files, so `server/guard.ts` refuses requests from other web pages and for unknown host

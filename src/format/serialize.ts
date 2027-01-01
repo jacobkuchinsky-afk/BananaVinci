@@ -20,7 +20,7 @@ const SECTION_COMMENTS: Record<string, string> = {
   tracks: ' Timeline. Each object: start = timeline position (s), duration = length on the timeline (s)',
 };
 
-const FLOW_KEYS = new Set(['transform', 'crop', 'outline', 'background', 'shadow']);
+const FLOW_KEYS = new Set(['transform', 'crop', 'outline', 'background', 'shadow', 'scene3d']);
 const FLOW_ITEM_SEQS = new Set(['effects', 'markers']);
 
 export function round(n: number, digits = 4): number {

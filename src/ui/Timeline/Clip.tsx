@@ -31,6 +31,7 @@ export const Clip = memo(function Clip({ obj, item, zoom, height, selected }: Pr
         <Icon name={OBJECT_ICON[obj.type]} size={11} className="ic" />
         <span>{objectLabel(obj)}</span>
         {'speed' in obj && obj.speed !== 1 && <span style={{ color: 'var(--yellow)' }}>{obj.speed}×</span>}
+        {item?.scene3d && <span style={{ color: '#93c5fd' }}>{item.scene3d.quality === 'proof' ? '3D rough' : '3D'}</span>}
         {obj.type !== 'audio' && 'effects' in obj && obj.effects.length > 0 && <span style={{ color: '#c4b5fd' }}>fx</span>}
       </div>
       <div className="clip-body">

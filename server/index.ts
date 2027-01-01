@@ -8,6 +8,7 @@ import { resolveAssetRefs } from './assets/inProjects';
 import { requests } from './assets/requests';
 import { HOST } from './guard';
 import { APP_DIR, ASSETS_DIR, PROJECTS_DIR } from './paths';
+import { leaveNote } from './programs';
 import { prepareProjects, projectChangeHooks, watchProjectMedia, watchProjects } from './projects';
 import { watchScripts } from './scriptPlan';
 import { attachSockets } from './sockets';
@@ -16,6 +17,7 @@ import { scheduleTranscriptRefresh } from './transcribe';
 const PORT = Number(process.env.PORT || 5173);
 
 prepareProjects();
+leaveNote();
 
 const server = http.createServer();
 const { broadcast } = attachSockets(server);

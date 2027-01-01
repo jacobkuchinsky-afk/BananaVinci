@@ -69,7 +69,8 @@ export async function exportProxies(project: string, files: string[], ranges: Re
   const out: ExportProxies = { files: {}, ranges: {} };
   const attempt = async (rel: string, make: (src: string) => Promise<void>) => {
     const src = fileInProject(project, rel);
-    if (src) await make(src).catch((e) => console.warn(`[export] no fast copy of ${rel}:`, (e as Error).message));
+    if (!src || (await probe(src)).hasAlpha) return; // these copies are H.264, which can't be see-through
+    await make(src).catch((e) => console.warn(`[export] no fast copy of ${rel}:`, (e as Error).message));
   };
   for (const rel of new Set(files)) await attempt(rel, async (src) => void (out.files[rel] = await wholeFile(dir, src)));
   for (const [rel, list] of Object.entries(ranges)) await attempt(rel, async (src) => void (out.ranges[rel] = await stretches(dir, src, list)));

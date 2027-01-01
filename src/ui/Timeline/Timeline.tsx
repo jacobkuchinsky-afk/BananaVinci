@@ -9,6 +9,7 @@ import { frameRound, snapTime } from '../../state/snap';
 import { commit, editor, select, setPlayhead, useEditor } from '../../state/store';
 import { draggedFits, droppedItem } from '../drag';
 import { openContextMenu } from '../Menu';
+import { menu3d } from './menu3d';
 import { Clip } from './Clip';
 import { startBoxSelect, startMove, startSlip, startTrim, type Box, type TimelineView } from './clipDrags';
 import { layoutRows, MARKER_CSS, NEW_TRACK_H, rowAt } from './layout';
@@ -83,6 +84,7 @@ export function Timeline() {
     if (id) {
       if (!selection.includes(id)) select([id]);
       openContextMenu(e, [
+        ...menu3d(id),
         'split',
         { label: 'Split here', onClick: () => splitObjectAt(id, t) },
         '-',

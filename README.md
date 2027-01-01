@@ -133,6 +133,13 @@ The agent edits the file, and you see the result right away. [`AGENTS.md`](AGENT
 `npm run check` tells it about its own mistakes. When it needs a picture or a sound that you don't have yet, it can ask
 for it, and a box appears in the editor where you drop the file.
 
+## 3D with BananaVinci3D
+
+With BananaVinci3D on the same computer, right-click a clip and choose **Open in 3D** to put 3D things into it, or make a new
+shot with **Insert → New 3D shot**. The render comes back to the same spot on the timeline. Your trim, speed and crop
+stay, and the right-click menu brings back older versions or the original. There is nothing to set up, and without
+BananaVinci3D those entries aren't there.
+
 ## Commands
 
 | Command | What it does |
@@ -145,6 +152,7 @@ for it, and a box appears in the editor where you drop the file.
 | `npm run voice -- <in> <out.wav>` | Clean up a voice recording that you made elsewhere |
 | `npm run master -- <video.mp4>` | Set a finished video to YouTube's loudness |
 | `npm run asset -- help` | Search, add and request shared assets |
+| `npm run 3d -- help` | Send a clip to BananaVinci3D, and take renders back |
 | `npm run normalize -- <file.banana>` | Rewrite a project file with every property written out |
 
 ## Settings
@@ -156,6 +164,7 @@ Copy `.env.example` to `.env` to change these:
 | `BANANA_WORKSPACE` | this folder | The folder that holds your `projects/` and `assets/` |
 | `PORT` | `5173` | The editor's port |
 | `BANANA_HOST` | `localhost` | `0.0.0.0` opens the editor to your whole network |
+| `BANANA_3D` | found by itself | The folder of BananaVinci3D. `off` hides it |
 | `BANANA_PYTHON` | `.venv` | The Python that has the optional tools |
 
 > [!WARNING]

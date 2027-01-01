@@ -41,6 +41,11 @@ export const api = {
   readScript: (name: string) => request<{ file: string; text: string | null }>('GET', project(name, '/script')),
   exportProxies: (name: string, files: string[], ranges: Record<string, TimeRange[]>) => request<ExportProxies>('POST', project(name, '/export-proxies'), { files, ranges }),
 
+  // BananaVinci3D
+  find3d: () => request<{ installed: boolean }>('GET', '/api/3d'),
+  openIn3d: (name: string, clip: string) => request<{ folder: string }>('POST', project(name, '/3d/open'), { clip }),
+  newShot3d: (name: string, at: number, seconds: number) => request<{ folder: string }>('POST', project(name, '/3d/new'), { at, seconds }),
+
   // speech-to-text
   sttStatus: () => request<SttStatus>('GET', '/api/stt/status'),
   transcripts: (name: string) => request<Transcripts>('GET', project(name, '/transcripts')),

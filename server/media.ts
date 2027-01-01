@@ -14,6 +14,9 @@ const WEB_AUDIO_CODECS = ['aac', 'mp3', 'opus', 'vorbis', 'flac', 'pcm_s16le', '
 /** Audio codecs browsers play inside an MP4/MOV next to the picture (PCM there is not played). */
 const MP4_AUDIO_CODECS = ['aac', 'mp3', 'opus', 'flac'];
 
+/** VP9 with alpha. A keyframe every 8 frames, because the export jumps to every single one (see export/proxies.ts). */
+const SEE_THROUGH = ['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-crf', '18', '-b:v', '0', '-g', '8', '-auto-alt-ref', '0', '-cpu-used', '4', '-row-mt', '1'];
+
 const extension = (file: string) => path.extname(file).toLowerCase();
 
 export function kindOf(file: string): LibraryItem['kind'] | null {
@@ -59,6 +62,8 @@ function conversionFor(fileName: string, kind: LibraryItem['kind'], info: Probe)
   const codec = info.videoCodec ?? '';
   // Chromium has no decoder for 10/12-bit H.264
   const pictureOk = WEB_VIDEO_CODECS.includes(codec) && !(codec === 'h264' && /1[02]/.test(info.pixFmt ?? ''));
+  // No browser plays the formats that editors use for see-through video, and H.264 would make it solid.
+  if (!pictureOk && info.hasAlpha) return { ext: '.webm', args: ['-map', '0:v:0', '-map', '0:a:0?', ...SEE_THROUGH, '-c:a', 'libopus', '-b:a', '192k'] };
   const isMp4 = ['.mp4', '.mov', '.m4v'].includes(ext);
   const soundOk = !info.audioCodec || (isMp4 ? MP4_AUDIO_CODECS : WEB_AUDIO_CODECS).includes(info.audioCodec);
   if (NATIVE.video.includes(ext) && pictureOk && soundOk) return null;

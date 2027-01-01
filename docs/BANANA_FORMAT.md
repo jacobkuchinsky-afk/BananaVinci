@@ -96,6 +96,7 @@ with H.264, HEVC, VP8/VP9 or AV1 inside. Importing through the editor or the ass
 other formats and converts them with ffmpeg: `avi wmv flv mpg ts mts ogv mxf…`, ProRes or 10-bit H.264 video, or PCM
 audio inside a `.mov` all become an H.264/AAC `.mp4`; `tif heic psd…` become `.png`; `aiff wma amr…` become `.m4a`.
 When adding a file by hand, convert it yourself first, e.g. `ffmpeg -i in.avi -c:v libx264 -pix_fmt yuv420p -c:a aac out.mp4`.
+A see-through video, such as ProRes 4444, becomes a VP9 `.webm` instead, and stays see-through in the preview and the export.
 
 **Fonts.** A `.ttf`, `.otf`, `.woff` or `.woff2` in the library (`kind: font`) is loaded by the editor under its
 library **id** as the family name, in the preview and the export. Use it on a text object with
@@ -122,6 +123,8 @@ library:
 ```
 
 The running editor (or `npm run check`) copies the file into `media/` and fills in `file`, `kind` and size.
+
+**Renders of BananaVinci3D** carry `scene3d:` as well. See [3D shots](#3d-shots).
 
 ### `markers`
 
@@ -589,6 +592,33 @@ When the library lacks something, request it instead of inventing placeholder ar
 in the editor under **Assets → Requests** as drop boxes. Dropping or pasting a file adds it to the library under the
 requested name, and cuts out the background first if `removeBackground` is set. Check progress with
 `npm run asset -- requests`, and only reference the asset (`- { id: x, asset: <name> }`) once it shows ✓.
+
+## 3D shots
+
+[BananaVinci3D](../AGENTS.md#3d-things-bananavinci3d) makes 3D scenes and puts 3D things into filmed video. A scene that
+belongs to a project is a folder in it:
+
+```
+projects/<name>/3d/<shot>/
+  scene.json         ← the 3D scene, edited as text
+  footage/           ← the part of the video it is for (the same file on disk, not a copy, where that is possible)
+  renders/           ← what BananaVinci3D made of it
+```
+
+`npm run 3d` makes these folders and writes the two properties below. Don't write them by hand.
+
+| property | on | meaning |
+|---|---|---|
+| `scene3d: { folder, original }` | a `video` or `image` object | the scene it shows, and the library id of what was filmed. Without `original` the shot was made from nothing |
+| `scene3d: { folder, version, quality, offset }` | a `library` item | which scene it was rendered from, its number, `proof` (rough) or `final`, and the second of the video where the render starts |
+
+- **Everything else on the object stays yours.** When a new version comes back, only `source` and `in` change. Trim, speed,
+  crop, effects, fades and keyframes stay as they are, and Ctrl+Z goes back.
+- **To show another version,** run `npm run 3d -- use <project> <object id> 2`, or `original` for the video as it was filmed.
+  In the editor it is in the right-click menu of the clip.
+- **A render has half a second more at both ends** than the clip showed. Trim a clip further than that, and it keeps showing
+  the version it has, with a warning. Then widen `from_s` and `to_s` under `footage` in `scene.json`, and render again.
+- A scene can use pictures of the project: `../../media/logo.png` in `scene.json`.
 
 ## Reserved for later (don't use yet)
 

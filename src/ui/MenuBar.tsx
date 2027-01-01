@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { addGenerator, GENERATORS } from '../state/library';
+import { newShot3d, use3d } from '../state/scene3d';
 import { useEditor } from '../state/store';
 import { COMMANDS, showKeys } from './commands';
 import { CommandButton } from './CommandButton';
@@ -20,6 +21,7 @@ export function MenuBar() {
   const name = useEditor((s) => s.project.project.name);
   const file = useEditor((s) => s.projectFile);
   const autosave = useEditor((s) => s.autosave);
+  const has3d = use3d((s) => s.installed);
 
   useEffect(() => {
     if (!open) return;
@@ -43,7 +45,7 @@ export function MenuBar() {
           </button>
           {open === title && (
             <div className="menu" style={{ left: 0 }}>
-              <MenuItems items={items} onPick={() => setOpen(null)} />
+              <MenuItems items={title === 'Insert' && has3d ? [...items, '-', { label: 'New 3D shot', onClick: newShot3d }] : items} onPick={() => setOpen(null)} />
             </div>
           )}
         </div>

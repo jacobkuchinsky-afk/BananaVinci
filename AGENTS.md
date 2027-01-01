@@ -38,6 +38,28 @@ ffmpeg, and look at them. Say what you didn't check, such as how the timing feel
    The request appears in the editor as a box to drop a file in.
 4. Run `npm run asset -- wait` in the background. It ends when the requests are filled, and prints the lines to add.
 
+## 3D things: BananaVinci3D
+
+BananaVinci3D is the counterpart of this editor: 3D scenes, 3D things inside filmed video, fire, smoke, water, physics. It is
+a program of its own and may not be installed. `npm run 3d` says where it is. If it isn't there, say so and carry on here.
+
+| Do it here | Do it there |
+|---|---|
+| cutting, captions, titles, music, voice, zooms, flat graphics | anything with depth, real light, shadows, or that stands in a filmed room |
+
+Switch by yourself when a job needs the other one. You don't have to ask.
+
+1. `npm run 3d -- open <project> <clip id>` makes `projects/<project>/3d/<clip id>/` around what a clip shows. For a shot
+   without a video: `npm run 3d -- new <project> <name> --at 12 --seconds 5`, with `--transparent` to lay it over other clips.
+2. Read the `AGENTS.md` of BananaVinci3D, which `npm run 3d` names, and work on the scene with its `bananavinci3d` tools. Give
+   them the scene's full path, which step 1 printed.
+3. `render_clip` there puts the result on the timeline here by itself: a rough version first, then the final one.
+4. Check it here: `npm run check`, then export a draft and look at it together with the cuts and the sound around it.
+
+`npm run 3d -- list <project>` shows all shots and their versions, `-- use` goes back to another one, and `-- bring` takes
+in any other picture or video. `scene3d:` in the project file is written by these commands:
+[`docs/BANANA_FORMAT.md`](docs/BANANA_FORMAT.md#3d-shots).
+
 ## Changing the editor
 
 Run `npm run typecheck` and `npm test` before you say that a change works.

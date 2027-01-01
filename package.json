@@ -32,6 +32,7 @@
     "voice": "tsx cli/voice.ts",
     "master": "tsx cli/master.ts",
     "export": "tsx cli/export.ts",
+    "3d": "tsx cli/3d.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

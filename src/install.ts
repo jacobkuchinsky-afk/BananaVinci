@@ -9,6 +9,7 @@ import { installAssets } from './state/assets';
 import { connect } from './state/live';
 import { installMediaReload } from './state/mediaUrls';
 import { installRequests } from './state/requests';
+import { install3d } from './state/scene3d';
 import { installScript } from './state/script';
 import { installSync } from './state/sync';
 import { installTranscripts } from './state/transcripts';
@@ -25,6 +26,7 @@ export function install() {
   installScript();
   installAssets();
   installRequests();
+  install3d();
   // playing and recording
   installPlayback();
   installRecorder();
