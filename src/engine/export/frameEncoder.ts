@@ -1,6 +1,9 @@
 // Turns the export's canvas into something to send to the server, once per frame.
 import type { ExportSettings } from '../../shared/protocol';
 
+/** How long the encoder gets for a trial frame. The very first one can take over a second. */
+const TRIAL_MS = 5000;
+
 interface FrameEncoder {
   format: ExportSettings['video'];
   /** Take the canvas as it is now, as frame number `f`. */
@@ -35,9 +38,34 @@ async function h264Config(width: number, height: number, framerate: number): Pro
   for (const codec of ['avc1.640033', 'avc1.640028']) {
     const config: VideoEncoderConfig = { codec, width, height, framerate, hardwareAcceleration: 'prefer-hardware', bitrateMode: 'quantizer', avc: { format: 'annexb' } };
     const { supported } = await VideoEncoder.isConfigSupported(config).catch(() => ({ supported: false }));
-    if (supported) return config;
+    if (supported) return (await delivers(config)) ? config : null;
   }
   return null;
+}
+
+/**
+ * Whether the encoder gives a frame back. On GitHub's Macs, Chrome's says that it supports the size, takes every frame, and
+ * never returns one: sometimes only for small pictures, sometimes for all. There is no error, so an export would wait forever.
+ */
+async function delivers(config: VideoEncoderConfig): Promise<boolean> {
+  let delivered = false;
+  let giveUp: ReturnType<typeof setTimeout> | undefined;
+  const encoder = new VideoEncoder({ output: () => (delivered = true), error: () => {} });
+  try {
+    encoder.configure(config);
+    const canvas = new OffscreenCanvas(config.width, config.height);
+    canvas.getContext('2d')!.fillRect(0, 0, config.width, config.height);
+    const frame = new VideoFrame(canvas, { timestamp: 0 });
+    encoder.encode(frame, { keyFrame: true, avc: { quantizer: 30 } } as VideoEncoderEncodeOptions);
+    frame.close();
+    await Promise.race([encoder.flush(), new Promise((resolve) => (giveUp = setTimeout(resolve, TRIAL_MS)))]);
+  } catch {
+    // it said no after all
+  } finally {
+    clearTimeout(giveUp);
+    if (encoder.state !== 'closed') encoder.close();
+  }
+  return delivered;
 }
 
 function h264(canvas: HTMLCanvasElement, config: VideoEncoderConfig, fps: number, crf: number, out: Output): FrameEncoder {
