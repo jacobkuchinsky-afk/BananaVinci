@@ -3,7 +3,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import * as z from 'zod/v4';
 import { ADDS, READS, part, s, text } from '../answers';
-import { checkProject, createProject, folders, importKit, listProjects, parseProject, projectDuration, projectFile, type Project } from '../editorCode';
+import { checkProject, createProject, folders, importKit, listProjects, listStyles, parseProject, projectDuration, projectFile, readStyle, type Project } from '../editorCode';
 import { findProject } from '../projects';
 import { timeline } from './timeline';
 
@@ -20,7 +20,7 @@ function about(file: string): string {
   const before = known.get(file);
   if (before?.modified === modified) return before.about;
   const r = parseProject(fs.readFileSync(file, 'utf8'));
-  const describe = (p: Project) => `${s(projectDuration(p))} s, ${p.project.width}x${p.project.height}, ${p.project.fps} fps`;
+  const describe = (p: Project) => `${s(projectDuration(p))} s, ${p.project.width}x${p.project.height}, ${p.project.fps} fps${p.project.style ? `, style ${p.project.style}` : ''}`;
   const told = r.ok ? describe(r.project) : `has ${r.errors.length} error${r.errors.length > 1 ? 's' : ''}, see check_project`;
   known.set(file, { modified, about: told });
   return told;
@@ -58,15 +58,17 @@ export function registerProjectTools(server: McpServer) {
       inputSchema: z.strictObject({
         name: z.string().min(1).max(100).describe('Any text. The folder gets a name made from it'),
         short: z.boolean().default(false).describe('true: vertical, for Shorts, Reels and TikTok. false: 1920x1080'),
+        style: z.string().min(1).optional().describe('The kind of video, from list_styles, such as product-launch'),
       }),
       annotations: ADDS,
     },
-    async ({ name, short }) => {
-      const made = await createProject(name, short ? 'short' : 'long', short ? (dir) => importKit(dir) : undefined);
+    async ({ name, short, style: wanted }) => {
+      const style = wanted && readStyle(wanted).name; // before anything is made
+      const made = await createProject(name, short ? 'short' : 'long', short ? (dir) => importKit(dir) : undefined, style);
       const file = projectFile(made)!;
       const r = parseProject(fs.readFileSync(file, 'utf8'));
       const kit = r.ok && r.project.library.length ? ` Its library already has: ${r.project.library.map((l) => l.id).join(', ')}.` : '';
-      return text(`Made "${made}": ${file}\nEdit this file. Media goes into ${path.join(path.dirname(file), 'media')}.${kit}`);
+      return text(`Made "${made}": ${file}\nEdit this file. Media goes into ${path.join(path.dirname(file), 'media')}.${kit}\n${style ? `It follows the style "${style}". Read that with get_style before you plan the video.` : `It has no style yet. If one of these fits, read it with get_style and put \`style: <its name>\` under \`project:\`. ${listStyles().map((x) => x.name).join(', ')}`}`);
     },
   );
 
@@ -93,6 +95,7 @@ export function registerProjectTools(server: McpServer) {
       return text(
         [
           verdict,
+          ...(listStyles().some((x) => x.name === project?.project.style) ? [`Style: ${project!.project.style}. Before you show the video, go through the checks at the end of it, see get_style`] : []),
           ...list('Errors', errors),
           ...list('Warnings', warnings),
           ...list('Short form', shortForm),

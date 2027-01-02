@@ -45,7 +45,7 @@ export function timeline({ name, file }: Found, { at, from = at ?? 0, to = at, i
   const shown = new Set(inOrder.slice(0, OBJECTS_MAX));
 
   const lineOf = linesOf(text);
-  const head = `${name}: ${s(length)} s, ${project.project.width}x${project.project.height}, ${project.project.fps} fps`;
+  const head = `${name}: ${s(length)} s, ${project.project.width}x${project.project.height}, ${project.project.fps} fps${project.project.style ? `, style ${project.project.style} (read it with get_style)` : ''}`;
   const where = at !== undefined && to === at ? `at ${s(at)} s` : `from ${s(from)} to ${s(until)} s`;
   const out = [`${head}. ${inside ? `Inside the group "${inside}"` : 'Tracks from back to front'}, ${where}:`];
   let last: Track | null = null;

@@ -15,6 +15,7 @@ export { listAssets } from '../server/assets/catalog';
 export { useAsset } from '../server/assets/inProjects';
 export { addRequest, requests } from '../server/assets/requests';
 export { importKit } from '../server/assets/shortFormKit';
+export { createStyle, listStyles, readStyle } from '../server/styles';
 
 export { searchAssets } from '../src/format/assets';
 export { countDeep } from '../src/format/groups';

@@ -37,6 +37,7 @@ flowchart LR
 | `cli/` | The `npm run …` tools | `server`, `src/format`, and types from anywhere |
 | `mcp/` | The MCP server. Its tools only call what the folders above do, all of it through `mcp/editorCode.ts` | `server`, `src/format` |
 | `python/` | Three small helpers for faster-whisper and rembg | |
+| `styles/` | Guides for AI agents, one for each kind of video. `server/styles.ts` finds them, together with the person's own | |
 
 ## The project is one value
 

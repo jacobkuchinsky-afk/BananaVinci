@@ -62,6 +62,7 @@ project:                # canvas / output settings
   height: 1080
   fps: 30
   background: "#000000" # color behind everything
+  style: video-essay    # optional: the guide that this video follows, see docs/STYLES.md
 
 library: []             # media files (see below)
 markers: []             # named points in time

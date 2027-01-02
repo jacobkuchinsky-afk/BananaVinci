@@ -340,6 +340,7 @@ export const ProjectSchema = z
         height: z.number().int().positive().default(1080),
         fps: z.number().positive().max(120).default(30),
         background: color('#000000'),
+        style: z.string().min(1).optional(), // the guide for this kind of video: a file in styles/ (docs/STYLES.md)
       })
       .strict()
       .prefault({}),

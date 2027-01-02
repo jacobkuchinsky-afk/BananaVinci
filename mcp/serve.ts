@@ -9,10 +9,12 @@ import { registerMediaTools } from './tools/media';
 import { registerProjectTools } from './tools/projects';
 import { registerScene3dTools } from './tools/scene3d';
 import { registerSlowTools } from './tools/slow';
+import { registerStyleTools } from './tools/styles';
 
 function createServer() {
   const server = new McpServer({ name: 'bananavinci', version: '1.0.0' }, { instructions: instructions() });
   registerProjectTools(server);
+  registerStyleTools(server);
   registerLook(server);
   registerMediaTools(server);
   registerSlowTools(server);

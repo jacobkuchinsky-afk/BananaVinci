@@ -34,6 +34,7 @@ The tests need ffmpeg. They work in a temporary folder and never touch your proj
 | A message between server and browser | `src/shared/protocol.ts` |
 | A command-line tool | `cli/`. The comment at the top of each file is its help text |
 | A tool for AI agents | `mcp/tools/`. The tests in `tests/mcp/` start the real server |
+| How an AI makes one kind of video | `styles/`, one Markdown file for each. [`docs/STYLES.md`](docs/STYLES.md) says what belongs in one |
 
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) explains how these parts work together.
 

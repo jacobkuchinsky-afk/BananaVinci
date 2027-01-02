@@ -84,9 +84,10 @@ function claimFolder(displayName: string): string {
 }
 
 /** `starter` fills the new project's library. It gets the project folder, already created, to copy media into. */
-export async function createProject(displayName: string, format: ProjectFormat = 'long', starter?: (dir: string) => Promise<LibraryItem[]>) {
+export async function createProject(displayName: string, format: ProjectFormat = 'long', starter?: (dir: string) => Promise<LibraryItem[]>, style?: string) {
   const name = claimFolder(displayName);
   const project = emptyProject(displayName, format);
+  project.project.style = style;
   if (starter) project.library.push(...(await starter(projectDir(name))));
   writeProject(name, serializeProject(project));
   return name;

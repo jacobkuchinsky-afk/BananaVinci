@@ -133,11 +133,22 @@ The agent edits the file, and you see the result right away. [`AGENTS.md`](AGENT
 `npm run check` tells it about its own mistakes. When it needs a picture or a sound that you don't have yet, it can ask
 for it, and a box appears in the editor where you drop the file.
 
+### Styles: tell it what kind of video you want
+
+> Make a launch trailer for my app, in the product launch style.
+
+A style is a Markdown file that tells the agent how one kind of video is made: its length, how it is written, what moves and
+when, and what to check at the end. Four come with the editor: [short form](styles/short-form.md),
+[long form](styles/long-form.md), [video essay](styles/video-essay.md) and [product launch](styles/product-launch.md).
+
+Make your own from videos you like: "Look at these two projects and make a style from them." The agent saves it in
+`assets/styles/`, and every later chat can use it. [`docs/STYLES.md`](docs/STYLES.md) says what belongs in one.
+
 ### From any chat: the MCP server
 
 With the MCP server, an AI can work on your videos from any folder, and the editor doesn't have to be open. It still edits
 the project file as text. The server's tools do the rest: list your projects, check a file, show the finished picture at
-any moment, transcribe, export, find or ask for media, and talk to BananaVinci3D.
+any moment, transcribe, export, find or ask for media, read and make styles, and talk to BananaVinci3D.
 
 For Claude Code, run this in the BananaVinci folder. It works in PowerShell, bash and zsh:
 

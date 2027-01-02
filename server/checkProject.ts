@@ -6,6 +6,7 @@ import type { Project } from '../src/format/schema';
 import { shortFormWarnings } from '../src/format/shortForm';
 import { describeIssue, openYaml } from '../src/format/yamlDoc';
 import { resolveAssetRefs, type ResolvedRefs } from './assets/inProjects';
+import { readStyle } from './styles';
 
 export interface Checked {
   /** Null when the file has errors. */
@@ -26,7 +27,7 @@ export async function checkProject(file: string): Promise<Checked> {
   return {
     project: r.project,
     errors: assetErrors,
-    warnings: [...r.warnings.map(describeIssue), ...missingFiles(text, r.project, path.dirname(file))],
+    warnings: [...r.warnings.map(describeIssue), ...missingFiles(text, r.project, path.dirname(file)), ...unknownStyle(text, r.project)],
     shortForm: shortFormWarnings(r.project),
     copied,
   };
@@ -37,4 +38,14 @@ function missingFiles(text: string, project: Project, dir: string): string[] {
   const yaml = missing.length ? openYaml(text) : null; // for the line numbers
   if (!yaml?.ok) return [];
   return missing.map(({ item, i }) => describeIssue(yaml.doc.issue(`there is no file ${item.file}. Put it there, or correct the path`, ['library', i, 'file'])));
+}
+
+function unknownStyle(text: string, { project: { style } }: Project): string[] {
+  try {
+    if (style) readStyle(style);
+    return [];
+  } catch (e) {
+    const yaml = openYaml(text);
+    return yaml.ok ? [describeIssue(yaml.doc.issue((e as Error).message, ['project', 'style']))] : [];
+  }
 }

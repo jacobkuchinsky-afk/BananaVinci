@@ -10,7 +10,7 @@ describe('what an AI gets to see first', () => {
   it('has these tools, each with a description', async () => {
     const { tools } = await client().listTools();
     expect(tools.map((t) => t.name).sort()).toEqual(
-      ['list_projects', 'new_project', 'check_project', 'timeline', 'look', 'transcribe', 'find_asset', 'use_asset', 'request_asset', 'export', 'job', 'shots_3d', 'open_in_3d', 'new_3d_shot', 'bring_in', 'show_version'].sort(),
+      ['list_projects', 'new_project', 'check_project', 'timeline', 'look', 'transcribe', 'find_asset', 'use_asset', 'request_asset', 'export', 'job', 'shots_3d', 'open_in_3d', 'new_3d_shot', 'bring_in', 'show_version', 'list_styles', 'get_style', 'create_style'].sort(),
     );
     expect(tools.filter((t) => !t.description || !t.annotations)).toEqual([]);
   });

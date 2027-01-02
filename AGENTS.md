@@ -5,10 +5,31 @@ file. If the person has the editor open, it reloads the file when you save it.
 
 - [`docs/BANANA_FORMAT.md`](docs/BANANA_FORMAT.md): every property, with defaults, units and recipes. Read it before your
   first edit.
+- [`styles/`](styles): one guide for each kind of video. Read the one that fits before you plan anything, see below.
 - [`docs/SHORT_FORM.md`](docs/SHORT_FORM.md): read it before you make a vertical video.
 - [`docs/SCRIPTS.md`](docs/SCRIPTS.md): the script file and the teleprompter.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): read them before you change the
   editor's own code.
+
+## Styles: one guide for each kind of video
+
+This file holds for every video. A style says how one kind is written, cut, animated and checked. Where the two disagree, the
+style counts.
+
+| Style | For |
+|---|---|
+| [`short-form`](styles/short-form.md) | vertical videos under a minute with somebody talking |
+| [`long-form`](styles/long-form.md) | explainers of several minutes |
+| [`video-essay`](styles/video-essay.md) | one point argued over found pictures and clips |
+| [`product-launch`](styles/product-launch.md) | silent trailers of 15 to 20 seconds |
+
+- The person's own styles are in `assets/styles/`. One with the same name as a style above is used in its place. `list_styles`
+  shows them all.
+- The project file names its style: `style: video-essay` under `project:`. If a project has none, take the one that fits and
+  write it there. If you aren't sure, ask.
+- When the person corrects something that is about this kind of video, write it into their own version of the style, so that
+  the next chat knows it.
+- If nothing fits, offer to make a new one. [`docs/STYLES.md`](docs/STYLES.md) explains how.
 
 ## The `bananavinci` tools
 
@@ -19,6 +40,7 @@ clips, titles or keyframes.
 | Tool | In place of |
 |---|---|
 | `list_projects`, `new_project` | looking through `projects/`. Start every short with `new_project`, which adds the kit files |
+| `list_styles`, `get_style`, `create_style` | reading and writing the files in `styles/` and `assets/styles/` |
 | `timeline` | reading a long project file to find what is where, and which words are spoken when |
 | `check_project` | `npm run check`. Call it after every edit |
 | `look` | exporting a draft and taking frames from it. It draws exactly what the export draws |

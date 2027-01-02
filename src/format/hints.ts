@@ -34,7 +34,7 @@ const OBJECTS: Record<ObjectType, { own: string[]; blocks: Record<string, string
   group: { own: keys(GroupObjectSchema.shape), blocks: { transform } },
 };
 const TRACK = ['id', 'kind', 'name', 'hidden', 'muted', 'solo', 'locked', 'objects'];
-const SETTINGS = ['name', 'width', 'height', 'fps', 'background'];
+const SETTINGS = ['name', 'width', 'height', 'fps', 'background', 'style'];
 
 /** Names from other programs, and what they are called here. */
 const ALSO_KNOWN_AS: Record<string, string> = {
