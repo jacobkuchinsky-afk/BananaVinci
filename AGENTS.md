@@ -19,6 +19,7 @@ style counts.
 | Style | For |
 |---|---|
 | [`short-form`](styles/short-form.md) | vertical videos under a minute with somebody talking |
+| [`clips`](styles/clips.md) | vertical clips cut out of one long recording |
 | [`long-form`](styles/long-form.md) | explainers of several minutes |
 | [`video-essay`](styles/video-essay.md) | one point argued over found pictures and clips |
 | [`product-launch`](styles/product-launch.md) | silent trailers of 15 to 20 seconds |

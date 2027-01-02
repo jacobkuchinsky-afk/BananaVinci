@@ -13,7 +13,7 @@ const ABOUT = 'A trailer for a game, cut from recorded gameplay. Not for devlogs
 describe('styles', () => {
   it('lists the ones that come with the editor, with when to use them', async () => {
     const { text } = await call('list_styles');
-    for (const name of ['product-launch', 'long-form', 'video-essay']) expect(text).toMatch(new RegExp(`^${name}: .{40}`, 'm'));
+    for (const name of ['product-launch', 'long-form', 'video-essay', 'clips']) expect(text).toMatch(new RegExp(`^${name}: .{40}`, 'm'));
   });
 
   it('each of them says when to use it, in a length that create_style takes too, and links to files that are there', () => {

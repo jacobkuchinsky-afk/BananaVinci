@@ -138,8 +138,9 @@ for it, and a box appears in the editor where you drop the file.
 > Make a launch trailer for my app, in the product launch style.
 
 A style is a Markdown file that tells the agent how one kind of video is made: its length, how it is written, what moves and
-when, and what to check at the end. Four come with the editor: [short form](styles/short-form.md),
-[long form](styles/long-form.md), [video essay](styles/video-essay.md) and [product launch](styles/product-launch.md).
+when, and what to check at the end. Five come with the editor: [short form](styles/short-form.md),
+[clips](styles/clips.md) from a long recording, [long form](styles/long-form.md), [video essay](styles/video-essay.md) and
+[product launch](styles/product-launch.md).
 
 Make your own from videos you like: "Look at these two projects and make a style from them." The agent saves it in
 `assets/styles/`, and every later chat can use it. [`docs/STYLES.md`](docs/STYLES.md) says what belongs in one.

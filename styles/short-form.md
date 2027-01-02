@@ -48,7 +48,8 @@ that people watch to the end.
 ## Never
 
 - Fake lag, stutters or fine dots over the whole frame. They look like a broken video.
-- A wide video cropped to vertical. Build the scene again from the same media.
+- A wide video cropped to vertical. Build the scene again from the same media. (Cutting moments out of a recording is another kind of
+  video: see [clips](clips.md).)
 
 ## Check before you show it
 
